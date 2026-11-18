@@ -5,6 +5,14 @@
   const SUPPORTED_LANGUAGES = new Set(["es", "en"]);
   const translations = {
     es: {
+      "portal.neuropsychiatry.status": "Portal docente · ES",
+      "portal.neuropsychiatry.domain": "Neuropsiquiatría · razonamiento",
+      "portal.neuropsychiatry.title": "Laboratorio de Neuropsiquiatría",
+      "portal.neuropsychiatry.description": "Casos clínicos integrados, prácticas de examen mental y acceso al aula de delirios y alucinaciones.",
+      "portal.neuropsychiatry.item1": "Casos clínicos y prácticas de examen mental",
+      "portal.neuropsychiatry.item2": "Fundamentos y biblioteca en preparación",
+      "portal.neuropsychiatry.item3": "Práctica de razonamiento, sin diagnóstico",
+      "portal.neuropsychiatry.open": "Explorar Neuropsiquiatría",
       "portal.thought.eyebrow": "Aprender · recorrido temático",
       "portal.thought.title": "Pensamiento, subjetividad y clínica",
       "portal.thought.description": "Recursos cercanos para explorar perspectivas diferentes: filosofía e historia crítica en Foucault; topología y psicoanálisis en el pensamiento lacaniano. No son enfoques equivalentes.",
@@ -274,6 +282,14 @@
       "psp.export.studentNote": "La configuración y la verdad conocida se omiten de la exportación estudiante.",
     },
     en: {
+      "portal.neuropsychiatry.status": "Teaching portal · Spanish",
+      "portal.neuropsychiatry.domain": "Neuropsychiatry · reasoning",
+      "portal.neuropsychiatry.title": "Neuropsychiatry Laboratory",
+      "portal.neuropsychiatry.description": "Integrated clinical cases, mental status examination practice, and access to the delusions and hallucinations classroom.",
+      "portal.neuropsychiatry.item1": "Clinical cases and mental status examination practice",
+      "portal.neuropsychiatry.item2": "Foundations and library in preparation",
+      "portal.neuropsychiatry.item3": "Reasoning practice, not diagnosis",
+      "portal.neuropsychiatry.open": "Explore Neuropsychiatry",
       "portal.thought.eyebrow": "Learn · thematic pathway",
       "portal.thought.title": "Thought, subjectivity and clinical perspectives",
       "portal.thought.description": "Nearby resources exploring distinct perspectives: philosophy and critical history in Foucault; topology and psychoanalysis in Lacanian thought. These approaches are not equivalent.",

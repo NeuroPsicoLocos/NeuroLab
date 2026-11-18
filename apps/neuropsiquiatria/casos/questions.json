@@ -1,0 +1,563 @@
+{
+  "tce": [
+    {
+      "q": "¿Qué dato expresa funcionamiento cotidiano?",
+      "options": [
+        "Pérdida de empleo por conflictos.",
+        "Solo importa la localización en la imagen."
+      ],
+      "correct": 0,
+      "feedback": "El funcionamiento es parte de la evaluación; una imagen no explica por sí sola todas las dificultades."
+    },
+    {
+      "q": "¿Cómo usar el modelo de sistemas?",
+      "options": [
+        "Atribuir cada conducta exclusivamente a una zona.",
+        "Integrar control, emoción, sueño, dolor y alcohol."
+      ],
+      "correct": 1,
+      "feedback": "Las interacciones ayudan a formular; no demuestran mecanismos individuales."
+    },
+    {
+      "q": "¿Qué permite afirmar la lentitud?",
+      "options": [
+        "Requiere evaluación; daño axonal difuso es una hipótesis.",
+        "Confirma daño axonal difuso."
+      ],
+      "correct": 0,
+      "feedback": "Lentitud y olvidos no prueban un tipo específico de lesión."
+    },
+    {
+      "q": "¿Qué información falta para atribuir los cambios?",
+      "options": [
+        "Ninguna: la contusión resuelve la causalidad.",
+        "Funcionamiento previo, consumo, medicamentos y riesgos."
+      ],
+      "correct": 1,
+      "feedback": "Reconstruir el estado basal evita atribuir todos los cambios al traumatismo."
+    },
+    {
+      "q": "¿Qué prioridad explorar primero?",
+      "options": [
+        "Seguridad en convivencia y riesgo hacia sí mismo u otras personas.",
+        "Retorno laboral antes de valorar riesgos."
+      ],
+      "correct": 0,
+      "feedback": "Los apoyos y la rehabilitación se organizan después de identificar necesidades inmediatas de seguridad."
+    },
+    {
+      "q": "¿Qué explicación es más prudente?",
+      "options": [
+        "La lesión explica todo y determina el futuro.",
+        "Hay dificultades evaluables y apoyos; no todo está explicado aún."
+      ],
+      "correct": 1,
+      "feedback": "Explicar sin culpabilizar ni ofrecer determinismo permite acordar evaluación y apoyos."
+    }
+  ],
+  "parkinson": [
+    {
+      "q": "¿Qué dominios documentar?",
+      "options": [
+        "Solo el gasto: lo demás no importa.",
+        "Apuestas, compras, ansiedad, percepción y efecto financiero."
+      ],
+      "correct": 1,
+      "feedback": "La evaluación integra conducta, funcionamiento y posibles riesgos."
+    },
+    {
+      "q": "¿Qué aporta el modelo de recompensa?",
+      "options": [
+        "Organiza una explicación posible junto con control y contexto.",
+        "Demuestra la actividad del estriado de esta persona."
+      ],
+      "correct": 0,
+      "feedback": "Un modelo no constituye una medición individual del cerebro."
+    },
+    {
+      "q": "¿Qué significa que el problema siga al aumento de dosis?",
+      "options": [
+        "Demuestra que el medicamento es la única causa.",
+        "Apoya una asociación a investigar."
+      ],
+      "correct": 1,
+      "feedback": "La cronología importa, pero no elimina otras causas o factores concurrentes."
+    },
+    {
+      "q": "¿Qué información ampliaría?",
+      "options": [
+        "Dosis, cronología, otras conductas, deudas, riesgo suicida y otros fármacos.",
+        "Solo si antes le gustaba comprar."
+      ],
+      "correct": 0,
+      "feedback": "Es necesario precisar exposiciones, funcionamiento y riesgo actual."
+    },
+    {
+      "q": "¿Qué hacer con el agonista?",
+      "options": [
+        "Suspenderlo de golpe al reconocer apuestas.",
+        "Coordinar revisión especializada y evitar suspensión brusca por cuenta propia."
+      ],
+      "correct": 1,
+      "feedback": "La modificación requiere supervisión; es importante vigilar efectos de retirada y síntomas motores."
+    },
+    {
+      "q": "¿Cómo explicar el problema?",
+      "options": [
+        "Describir la posible asociación sin llamarla defecto moral.",
+        "Decir que no tiene voluntad."
+      ],
+      "correct": 0,
+      "feedback": "La explicación facilita colaboración y protección financiera acordada, sin culpabilizar."
+    }
+  ],
+  "adolescente": [
+    {
+      "q": "¿Qué descripción conserva el contexto?",
+      "options": [
+        "Experiencias inusuales, ánimo bajo, acoso, consumo y menor funcionamiento.",
+        "Esquizofrenia confirmada por oír su nombre al dormirse."
+      ],
+      "correct": 0,
+      "feedback": "Una experiencia aislada al inicio del sueño no confirma un trastorno psicótico."
+    },
+    {
+      "q": "¿Cómo integrar los sistemas?",
+      "options": [
+        "La vulnerabilidad vuelve irrelevante el acoso.",
+        "Considerar estrés, emoción, motivación y percepción sin causalidad única."
+      ],
+      "correct": 1,
+      "feedback": "La experiencia social y los datos clínicos deben conservarse en la formulación."
+    },
+    {
+      "q": "¿Qué significa que dude de sus interpretaciones?",
+      "options": [
+        "Es un dato útil, sin excluir necesidad de evaluar.",
+        "Descarta cualquier riesgo clínico."
+      ],
+      "correct": 0,
+      "feedback": "La duda conservada no elimina el deterioro funcional ni la necesidad de seguimiento."
+    },
+    {
+      "q": "¿Qué información falta?",
+      "options": [
+        "Solo la historia de la tía.",
+        "Riesgo suicida, evolución, acoso actual, consumo y apoyos."
+      ],
+      "correct": 1,
+      "feedback": "Los antecedentes familiares no sustituyen la evaluación del joven."
+    },
+    {
+      "q": "¿Qué prioridad corresponde?",
+      "options": [
+        "Evaluación de riesgos y referencia especializada sin demora.",
+        "Esperar un diagnóstico definitivo de esquizofrenia."
+      ],
+      "correct": 0,
+      "feedback": "Es posible ofrecer apoyo y evaluación temprana sin fijar un diagnóstico que no está demostrado."
+    },
+    {
+      "q": "¿Qué comunicación ayuda?",
+      "options": [
+        "Asegurar que nada puede pasar porque mantiene dudas.",
+        "Validar el malestar y explicar por qué se propone evaluar."
+      ],
+      "correct": 1,
+      "feedback": "Evitar tanto alarmismo como falsa tranquilidad; incluir la perspectiva del adolescente."
+    }
+  ],
+  "posparto": [
+    {
+      "q": "¿Qué domina la prioridad de este caso?",
+      "options": [
+        "Tristeza leve del posparto sin urgencia.",
+        "Inicio reciente con psicosis, activación y desorientación."
+      ],
+      "correct": 1,
+      "feedback": "La viñeta ya requiere evaluación inmediata de la madre y seguridad del bebé."
+    },
+    {
+      "q": "¿Cómo organizar el síndrome?",
+      "options": [
+        "Integrar ánimo, pensamiento, atención, sueño y signos médicos.",
+        "Explicarlo todo por un cambio hormonal confirmado."
+      ],
+      "correct": 0,
+      "feedback": "Los posibles desencadenantes no excluyen causas médicas concurrentes."
+    },
+    {
+      "q": "¿Qué aporta la historia familiar?",
+      "options": [
+        "Demuestra una causa genética individual.",
+        "Es relevante para la sospecha y el riesgo."
+      ],
+      "correct": 1,
+      "feedback": "La asociación familiar no confirma el mecanismo ni un diagnóstico definitivo de bipolaridad."
+    },
+    {
+      "q": "¿Qué información obtener?",
+      "options": [
+        "Signos vitales, exploración, estudios y riesgos para madre/bebé.",
+        "Solo el estado de ánimo."
+      ],
+      "correct": 0,
+      "feedback": "Hay que investigar causas médicas; no se presuponen signos vitales normales."
+    },
+    {
+      "q": "¿Qué acción corresponde ahora?",
+      "options": [
+        "Terminar el análisis teórico antes de pedir ayuda.",
+        "Evaluación médica y psiquiátrica inmediata con protección de madre y bebé."
+      ],
+      "correct": 1,
+      "feedback": "La prioridad de seguridad no debe quedar detrás del recorrido docente."
+    },
+    {
+      "q": "¿Cómo comunicarlo?",
+      "options": [
+        "Necesita atención inmediata; hay tratamiento y no es culpa de ella.",
+        "Es una reacción normal que pasará sin atención."
+      ],
+      "correct": 0,
+      "feedback": "Comunicar urgencia de forma serena y no estigmatizante ayuda a movilizar apoyo."
+    }
+  ],
+  "delirium": [
+    {
+      "q": "¿Qué patrón importa más?",
+      "options": [
+        "Cambio agudo y fluctuante de atención y conciencia.",
+        "Olvidos previos como explicación suficiente de todo."
+      ],
+      "correct": 0,
+      "feedback": "El cambio agudo requiere evaluación aunque exista deterioro previo."
+    },
+    {
+      "q": "¿Qué dominios integrar?",
+      "options": [
+        "Solo alucinaciones: equivalen a psicosis primaria.",
+        "Atención, conciencia, percepción, sueño y contexto médico."
+      ],
+      "correct": 1,
+      "feedback": "Las alucinaciones aisladas no identifican la causa del síndrome."
+    },
+    {
+      "q": "¿Qué se puede concluir sobre demencia?",
+      "options": [
+        "No se confirma por esta evaluación aguda; hay que reconstruir el estado basal.",
+        "Toda prueba cognitiva es inútil durante el episodio."
+      ],
+      "correct": 0,
+      "feedback": "Se evalúan atención y cognición para identificar y seguir delirium; los resultados no bastan para atribuir deterioro persistente a demencia."
+    },
+    {
+      "q": "¿Qué revisar?",
+      "options": [
+        "Solo la memoria reciente.",
+        "Fármacos, dolor, retención, oxigenación, infección y estado previo."
+      ],
+      "correct": 1,
+      "feedback": "La formulación debe buscar precipitantes y causas concurrentes."
+    },
+    {
+      "q": "¿Qué prioridad corresponde?",
+      "options": [
+        "Evaluación clínica pronta, causas y seguridad.",
+        "Esperar a después del alta para valorar el cambio agudo."
+      ],
+      "correct": 0,
+      "feedback": "El seguimiento posterior es importante, pero no reemplaza el manejo actual."
+    },
+    {
+      "q": "¿Qué mensaje es prudente?",
+      "options": [
+        "Siempre se resolverá por completo.",
+        "La confusión requiere evaluar varias causas; la evolución es variable."
+      ],
+      "correct": 1,
+      "feedback": "Explicar y orientar a la familia sin prometer recuperación total."
+    }
+  ],
+  "funcional": [
+    {
+      "q": "¿Cuál es el dato del registro descrito?",
+      "options": [
+        "Solo EEG entre episodios normal.",
+        "Video-EEG de un episodio habitual sin correlato epiléptico reportado."
+      ],
+      "correct": 1,
+      "feedback": "La viñeta sí aporta un episodio típico registrado; no reducirla a un EEG interictal."
+    },
+    {
+      "q": "¿Cómo tratar el estrés en la formulación?",
+      "options": [
+        "Como posible factor entre otros.",
+        "Como causa obligatoria demostrada."
+      ],
+      "correct": 0,
+      "feedback": "La asociación con exámenes o experiencias adversas no determina un mecanismo individual."
+    },
+    {
+      "q": "¿Cómo interpretar el video-EEG?",
+      "options": [
+        "Como exclusión absoluta de cualquier epilepsia.",
+        "Junto con historia, semiología y tipos de episodios."
+      ],
+      "correct": 1,
+      "feedback": "Es necesario reconocer el contexto electroclínico y posibles episodios coexistentes."
+    },
+    {
+      "q": "¿Qué falta preguntar?",
+      "options": [
+        "Si hay otros tipos de episodios y otras indicaciones de los medicamentos.",
+        "Nada, todos los episodios son idénticos por definición."
+      ],
+      "correct": 0,
+      "feedback": "Distinguir eventos evita generalizar una conclusión a todos los episodios."
+    },
+    {
+      "q": "¿Qué corresponde respecto a medicamentos?",
+      "options": [
+        "Retirada por cuenta propia.",
+        "Revisión con neurología según indicaciones y coexistencias."
+      ],
+      "correct": 1,
+      "feedback": "La revisión especializada evita tratamientos sin indicación y cambios inseguros."
+    },
+    {
+      "q": "¿Qué mensaje es apropiado?",
+      "options": [
+        "Son episodios reales e involuntarios; explicar el fundamento clínico.",
+        "Como no son epilépticos, son fingidos."
+      ],
+      "correct": 0,
+      "feedback": "Validación, explicación y plan acordado son parte de la atención."
+    }
+  ],
+  "catatonia": [
+    {
+      "q": "¿qué registro describe mejor lo observado?",
+      "options": [
+        "«No coopera porque está enojada con su familia».",
+        "«Escasa producción verbal, poca actividad, mirada fija, postura mantenida y repetición de palabras»."
+      ],
+      "correct": 1,
+      "feedback": "B separa conductas observables de supuestos motivos. A atribuye intención sin evidencia. Mutismo, posturas y ecofenómenos deben evaluarse en conjunto y en su contexto; ningún signo aislado confirma catatonía."
+    },
+    {
+      "q": "¿cuál formulación evita una localización excesiva?",
+      "options": [
+        "«La postura demuestra una lesión frontal».",
+        "«Hay una alteración psicomotora que requiere evaluación clínica; el circuito o la causa individual no están establecidos»."
+      ],
+      "correct": 1,
+      "feedback": "A conserva el nivel sindrómico. B convierte un modelo de redes en una lesión demostrada."
+    },
+    {
+      "q": "¿qué conclusión provisional es defendible?",
+      "options": [
+        "«Es esquizofrenia catatónica confirmada».",
+        "«Hay signos que hacen sospechar catatonía; todavía hay que establecer causa y alternativas»."
+      ],
+      "correct": 1,
+      "feedback": "B distingue síndrome y etiología. A añade un diagnóstico que la historia no demuestra."
+    },
+    {
+      "q": "¿qué información ayudaría más ahora?",
+      "options": [
+        "Solo preguntar si ha tenido problemas familiares.",
+        "Signos vitales, hidratación, evolución, medicamentos y sus cambios, exploración neurológica e historia clínica adicional."
+      ],
+      "correct": 1,
+      "feedback": "A permite evaluar seguridad y causas. Los problemas familiares pueden ser relevantes, pero no sustituyen esa evaluación."
+    },
+    {
+      "q": "¿esperar varios días a que vuelva a hablar o solicitar valoración hospitalaria pronta?",
+      "options": [
+        "Solicitar valoración hospitalaria pronta.",
+        "Esperar varios días."
+      ],
+      "correct": 0,
+      "feedback": "La ingesta mínima y la inmovilidad ya justifican atención."
+    },
+    {
+      "q": "¿qué mensaje evita el estigma?",
+      "options": [
+        "«Vemos cambios importantes en su movimiento y comunicación. Vamos a valorarlos y cuidar que reciba líquidos y atención segura».",
+        "«Hasta que quiera cooperar no podemos ayudarla»."
+      ],
+      "correct": 0,
+      "feedback": "B describe la necesidad sin acusar ni prometer una causa. Hablar directamente con ella y explicar antes de examinarla, aunque responda poco."
+    }
+  ],
+  "encefalitis": [
+    {
+      "q": "¿basta describir «psicosis»?",
+      "options": [
+        "No; documentar también habla, movimiento, crisis, conciencia y cambios autonómicos.",
+        "Sí; lo demás es parte de la agitación."
+      ],
+      "correct": 0,
+      "feedback": "B evita perder datos que cambian la evaluación. Registrar un dominio no elimina los demás."
+    },
+    {
+      "q": "¿la afectación de varios dominios obliga a identificar un único circuito lesionado?",
+      "options": [
+        "No; primero organiza el síndrome y la prioridad de evaluación.",
+        "Sí; el movimiento de la boca localiza toda la enfermedad."
+      ],
+      "correct": 0,
+      "feedback": "Las manifestaciones pueden involucrar redes distintas; un movimiento no identifica por sí mismo etiología ni localización única."
+    },
+    {
+      "q": "¿qué formulación corresponde a los datos?",
+      "options": [
+        "«Sospecha de encefalitis; la posibilidad autoinmune merece estudio junto con otras causas».",
+        "«Anti-NMDAR confirmada por disquinesias»."
+      ],
+      "correct": 0,
+      "feedback": "Ni la edad, ni la psicosis, ni los movimientos aislados confirman anticuerpos o mecanismo."
+    },
+    {
+      "q": "¿solicitar únicamente un anticuerpo o integrar estudios y exposición farmacológica?",
+      "options": [
+        "Integrar clínica, estudios y exposición a medicamentos.",
+        "Solicitar solo un anticuerpo y cerrar el diagnóstico."
+      ],
+      "correct": 0,
+      "feedback": "Los resultados aislados no sustituyen la evaluación del síndrome."
+    },
+    {
+      "q": "¿consulta externa rutinaria o atención hospitalaria urgente?",
+      "options": [
+        "Consulta externa rutinaria.",
+        "Atención hospitalaria urgente."
+      ],
+      "correct": 1,
+      "feedback": "Crisis, deterioro y cambios de conciencia/autonómicos requieren urgencia."
+    },
+    {
+      "q": "elegir entre «es estrés universitario» y «los cambios de conducta se acompañan de signos neurológicos que requieren estudio urgente».",
+      "options": [
+        "Reconocer los cambios neurológicos y la necesidad de estudio urgente.",
+        "Atribuir todo al estrés universitario."
+      ],
+      "correct": 0,
+      "feedback": "La explicación debe expresar urgencia e incertidumbre, sin confirmar una etiología."
+    }
+  ],
+  "frontotemporal": [
+    {
+      "q": "¿qué descripción aporta información clínica?",
+      "options": [
+        "«Se volvió egoísta».",
+        "«Cambio adquirido y progresivo en conducta social, empatía, hábitos, alimentación y funcionamiento»."
+      ],
+      "correct": 1,
+      "feedback": "B permite investigar frecuencia, contexto y evolución. A transforma una impresión en explicación."
+    },
+    {
+      "q": "¿cómo organizar el patrón?",
+      "options": [
+        "Una sola región dañada queda demostrada por la falta de empatía.",
+        "Interacción entre regulación social/emocional, decisiones, motivación y hábitos; localización individual pendiente."
+      ],
+      "correct": 1,
+      "feedback": "A utiliza redes como modelo de trabajo. B atribuye una lesión sin evaluación."
+    },
+    {
+      "q": "¿qué nivel de certeza es sostenible?",
+      "options": [
+        "«Demencia frontotemporal definitiva».",
+        "«Síndrome conductual progresivo que obliga a evaluar DFTc y alternativas»."
+      ],
+      "correct": 1,
+      "feedback": "La categoría probable exige más evidencia que una lista de comportamientos; no disponemos de imagen ni evaluación suficiente para clasificar este caso como definitivo."
+    },
+    {
+      "q": "¿qué conjunto de datos ayuda a distinguir hipótesis?",
+      "options": [
+        "Únicamente preguntar si su pareja se siente ofendida.",
+        "Curso episódico o progresivo, sueño y ánimo, medicamentos/sustancias, historia basal, funcionamiento y evaluación neuropsicológica."
+      ],
+      "correct": 1,
+      "feedback": "A prueba hipótesis. El impacto familiar importa, pero no establece etiología."
+    },
+    {
+      "q": "¿esperar a que falle la memoria o evaluar ahora?",
+      "options": [
+        "Evaluar ahora por la progresión y pérdida funcional.",
+        "Esperar a que falle la memoria."
+      ],
+      "correct": 0,
+      "feedback": "Los cambios conductuales progresivos merecen evaluación aunque se recuerden algunas citas."
+    },
+    {
+      "q": "elegir entre «usted ya no puede decidir nada» y «queremos entender estos cambios y acordar apoyos para las dificultades concretas».",
+      "options": [
+        "Asumir incapacidad global.",
+        "Acordar evaluación y apoyos para decisiones concretas."
+      ],
+      "correct": 1,
+      "feedback": "La capacidad no se determina globalmente por una sospecha diagnóstica."
+    }
+  ],
+  "afasia": [
+    {
+      "q": "¿qué hacer primero?",
+      "options": [
+        "Activar atención de emergencia por posible EVC y comunicar la cronología.",
+        "Hacerla ver un video para clasificar afasia antes de decidir.",
+        "Esperar, porque puede caminar y no tiene debilidad evidente."
+      ],
+      "correct": 0,
+      "feedback": "La alteración súbita del lenguaje basta para justificar urgencia; caminar no descarta EVC. B y C demoran una evaluación necesaria. En la página futura, este feedback de seguridad debe aparecer aunque se elija otra opción. [R10a]"
+    },
+    {
+      "q": "tras la activación de urgencias simulada, ¿qué distinción explorar?",
+      "options": [
+        "Comprensión, denominación, repetición y producción, considerando audición e idioma habitual.",
+        "Solo si las frases suenan extrañas para concluir delirio."
+      ],
+      "correct": 0,
+      "feedback": "A describe funciones del lenguaje. Sonar extraño no demuestra pensamiento delirante ni que la persona haya perdido inteligencia."
+    },
+    {
+      "q": "¿qué formulación es adecuada antes de imagen?",
+      "options": [
+        "«Esquizofrenia de inicio tardío» o «infarto de una arteria específica confirmado».",
+        "«Posible afasia aguda, con sospecha vascular que necesita evaluación inmediata»."
+      ],
+      "correct": 1,
+      "feedback": "A expresa síndrome y prioridad sin fingir confirmación. Las dos conclusiones de B exceden la información."
+    },
+    {
+      "q": "¿qué información comunicar sin retrasar la atención?",
+      "options": [
+        "Última hora conocida sin síntomas, comienzo observado, evolución, medicamentos relevantes, antecedentes y contacto del testigo.",
+        "Una interpretación extensa sobre el significado de cada palabra."
+      ],
+      "correct": 0,
+      "feedback": "A ayuda al circuito urgente. La descripción detallada puede completarse después."
+    },
+    {
+      "q": "¿si mejora el habla puede cancelarse la urgencia?",
+      "options": [
+        "Cancelar la urgencia si mejora.",
+        "Mantener la atención urgente aunque mejore."
+      ],
+      "correct": 1,
+      "feedback": "Una alteración transitoria también necesita evaluación urgente."
+    },
+    {
+      "q": "¿hablar sobre ella como si no estuviera o dirigirse a ella con apoyos?",
+      "options": [
+        "Dirigirse a la persona con apoyos de comunicación.",
+        "Hablar como si no estuviera presente."
+      ],
+      "correct": 0,
+      "feedback": "No se debe confundir dificultad de lenguaje con ausencia de comprensión o de preferencias."
+    }
+  ]
+}
