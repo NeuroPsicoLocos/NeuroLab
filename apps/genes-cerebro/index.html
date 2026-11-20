@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador: genes, proteínas y cerebro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F1E8; --paper:#FFFCF5; --ink:#1B2631; --muted:#5B6670; --line:#E3DccF;
+  --dark:#14202B; --dna:#1F6F78; --rna:#B5482F; --prot:#6B4596;
+  --A:#3E9B63; --T:#D64545; --U:#E0842B; --C:#3F72C9; --G:#D9A520;
+  --W:30px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.15;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+header.hero{background:var(--dark);color:var(--bg);padding:36px 16px 28px}
+header.hero .wrap{padding-top:0;padding-bottom:0}
+.kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:#6CC4C9}
+.hero h1{font-size:clamp(28px,6vw,48px);margin:8px 0 10px}
+.hero p{margin:0;color:#C9D2D8;max-width:640px}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:18px;font-weight:700;font-family:"Space Grotesk",Inter,sans-serif}
+.flow span.pill{padding:6px 14px;border-radius:999px}
+.p-dna{background:var(--dna);color:#fff}.p-rna{background:var(--rna);color:#fff}.p-prot{background:var(--prot);color:#fff}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav.tabs button{flex:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 14px;border-radius:999px;font:600 14px Inter;cursor:pointer}
+nav.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+.card h2{font-size:22px;margin-bottom:6px}
+.card h3{font-size:17px;margin-bottom:6px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+label{font-weight:600;font-size:14px}
+input[type=text],select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:500 16px "JetBrains Mono",monospace;background:#fff;color:var(--ink)}
+select{font-family:Inter}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grow{flex:1;min-width:200px}
+button.btn{border:0;border-radius:10px;padding:10px 14px;font:600 15px Inter;cursor:pointer;background:var(--ink);color:var(--bg)}
+button.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+button.btn.dna{background:var(--dna)} button.btn.rna{background:var(--rna)} button.btn.prot{background:var(--prot)}
+button.btn:disabled{opacity:.4;cursor:default}
+.stages{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.stage{font:600 13px Inter;padding:5px 12px;border-radius:999px;background:#EDE7DA;color:var(--muted)}
+.stage.on{color:#fff}
+.stage.s1.on{background:var(--dna)}.stage.s2.on{background:var(--rna)}.stage.s3.on{background:var(--prot)}
+.viz{display:flex;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.labels{flex:none;width:96px;position:relative;border-right:1px solid var(--line);background:#FBF8F1;font-size:11px;font-weight:600;color:var(--muted)}
+.labels div{position:absolute;left:8px;right:4px;line-height:1.15}
+.scroll{flex:1;overflow-x:auto;position:relative;-webkit-overflow-scrolling:touch}
+.track{position:relative;height:236px}
+.tile{position:absolute;width:calc(var(--W) - 4px);height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 15px "JetBrains Mono",monospace;color:#fff;transition:opacity .3s, transform .3s}
+.tile.A{background:var(--A)}.tile.T{background:var(--T)}.tile.U{background:var(--U)}.tile.C{background:var(--C)}.tile.G{background:var(--G);color:#2a2000}
+.tile.ghost{background:#F1ECE1;color:#C9C0AE}
+.tile.dim{opacity:.35}
+.tile.utr{opacity:.4}
+.tile.pop{animation:pop .35s ease-out}
+@keyframes pop{from{transform:translateY(-10px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.dimrow{opacity:.35}
+.marker{position:absolute;border-radius:10px;transition:left .25s ease, opacity .3s;pointer-events:none}
+.pol{border:3px solid var(--dna);background:rgba(31,111,120,.08)}
+.ribo{border:3px solid var(--prot);background:rgba(107,69,150,.08)}
+.marker b{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font:700 11px Inter;white-space:nowrap;padding:1px 6px;border-radius:6px;color:#fff}
+.pol b{background:var(--dna)}.ribo b{background:var(--prot)}
+.aa{position:absolute;height:34px;border-radius:17px;display:flex;align-items:center;justify-content:center;font:700 13px Inter;color:#fff;animation:pop .4s ease-out}
+.bond{position:absolute;height:4px;background:#9C8FB0;border-radius:2px}
+.c-hid{background:#C77D2E}.c-pol{background:#2E8B7A}.c-aci{background:#C2413B}.c-bas{background:#3E67B8}.c-esp{background:#7A7A7A}.c-stop{background:#1B2631}
+.explain{margin-top:12px;background:#F7F2E6;border-left:4px solid var(--ink);border-radius:8px;padding:12px 14px;min-height:72px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.speed{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.result{margin-top:12px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{padding:4px 9px;border-radius:999px;color:#fff;font:700 13px Inter}
+.chip.diff{outline:3px solid var(--ink);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+/* lab */
+.bases{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px}
+.bases .b{width:26px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 14px "JetBrains Mono";color:#fff;cursor:pointer;border:0}
+.bases .b.sel{outline:3px solid var(--ink);outline-offset:1px}
+.bases .b.chg{box-shadow:0 0 0 3px #F2C94C inset}
+.bases .gap{width:6px}
+.verdict{margin-top:14px;padding:14px;border-radius:12px;background:#EFE9F6;border-left:5px solid var(--prot)}
+.verdict h3{color:var(--prot)}
+/* table */
+.ctable{display:grid;grid-template-columns:28px repeat(4,1fr);gap:4px;font-size:12px;overflow-x:auto;min-width:520px}
+.ctwrap{overflow-x:auto}
+.ch{font:700 14px "Space Grotesk";display:flex;align-items:center;justify-content:center;background:#EDE7DA;border-radius:6px;padding:4px}
+.cell{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px}
+.cod{display:flex;width:100%;border:0;background:transparent;text-align:left;justify-content:space-between;gap:4px;padding:3px 5px;border-radius:5px;cursor:pointer;font-family:"JetBrains Mono";font-weight:500}
+.cod:hover{background:#F4EFE4}
+.cod.hl{outline:2px solid var(--ink)}
+.cod em{font-style:normal;font-family:Inter;font-weight:700;color:#fff;border-radius:4px;padding:0 4px}
+.ok{color:#2E7D4F;font-weight:700}.bad{color:#B5482F;font-weight:700}
+.guide li{margin-bottom:6px}
+footer{margin-top:28px;font-size:14px;color:var(--muted)}
+a{color:var(--dna)}
+:focus-visible{outline:3px solid #1F6F78;outline-offset:3px}
+.hero a{color:#a7e4e6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a href="../../">← Todos los laboratorios</a>
+    <div class="kicker">Neurociencias · Psicología · Simulador interactivo</div>
+    <h1>Genes, proteínas y cerebro</h1>
+    <p>Muchos receptores, canales y enzimas neuronales son proteínas. Explora un modelo simplificado de transcripción y traducción, experimenta con mutaciones y practica.</p>
+    <div class="flow"><span class="pill p-dna">ADN</span>→ <span class="small">transcripción</span> →<span class="pill p-rna">ARNm</span>→ <span class="small">traducción</span> →<span class="pill p-prot">Proteína</span></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Secciones del simulador"><div class="wrap">
+  <button class="on" data-tab="sim" aria-pressed="true">1 · Simulador</button>
+  <button data-tab="lab" aria-pressed="false">2 · Mutaciones</button>
+  <button data-tab="codigo" aria-pressed="false">3 · Código genético</button>
+  <button data-tab="practica" aria-pressed="false">4 · Practica</button>
+  <button data-tab="guia" aria-pressed="false">¿Cómo se usa?</button>
+</div></nav>
+
+<main class="wrap">
+
+<!-- SIMULADOR -->
+<section class="panel on" id="p-sim">
+  <div class="card">
+    <h2>Tu gen</h2>
+    <p class="muted small">Escribe la <b>hebra codificante</b> del ADN en dirección 5′→3′ (de 3 a 210 bases A, T, C o G) o elige un ejemplo.</p>
+    <div class="row">
+      <div class="grow"><label for="ej">Ejemplo</label><select id="ej">
+        <option value="ATGTATGGTGGCTTTATGTAA">Neuropéptido: met-encefalina (analgésico natural)</option>
+        <option value="ATGTGCTACATCCAGAACTGCCCCCTGGGCTGA">Neuropéptido: oxitocina</option>
+        <option value="CCATGTTTGGCAAATGA">Con letras antes del inicio</option>
+        <option value="HTT20">Gen de Huntington: versión típica (20 CAG)</option>
+        <option value="HTT42">Gen de Huntington: expansión (42 CAG)</option>
+      </select></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <div class="grow"><label for="seq">Secuencia de ADN</label><input type="text" id="seq" autocomplete="off" autocapitalize="characters" spellcheck="false" value="ATGTATGGTGGCTTTATGTAA"></div>
+      <button class="btn" id="cargar">Cargar</button>
+      <button class="btn ghost" id="azar">Al azar</button>
+    </div>
+    <p class="small muted" id="seqmsg" role="status" style="margin:6px 0 0"></p>
+    <div class="explain" id="ctx" style="display:none;border-left-color:var(--prot)"></div>
+  </div>
+
+  <div class="card">
+    <div class="stages">
+      <span class="stage s1" id="st1">1 · ADN en el núcleo</span>
+      <span class="stage s2" id="st2">2 · Transcripción</span>
+      <span class="stage s3" id="st3">3 · Traducción</span>
+    </div>
+    <div class="viz">
+      <div class="labels" id="labels"></div>
+      <div class="scroll" id="scroll"><div class="track" id="track"></div></div>
+    </div>
+    <div class="explain" id="explain" aria-live="polite"></div>
+    <div class="controls">
+      <button class="btn ghost" id="back">◀ Atrás</button>
+      <button class="btn" id="play">▶ Reproducir</button>
+      <button class="btn ghost" id="next">Siguiente ▶</button>
+      <button class="btn ghost" id="reset">↺ Reiniciar</button>
+      <label class="speed">Velocidad <input type="range" id="speed" min="1" max="5" value="3"></label>
+    </div>
+    <div class="result" id="result"></div>
+    <div class="legend">
+      <span><i style="background:var(--A)"></i>A adenina</span><span><i style="background:var(--T)"></i>T timina</span><span><i style="background:var(--U)"></i>U uracilo</span><span><i style="background:var(--C)"></i>C citosina</span><span><i style="background:var(--G)"></i>G guanina</span>
+    </div>
+    <div class="legend">
+      <span><i class="c-hid"></i>Hidrofóbico</span><span><i class="c-pol"></i>Polar</span><span><i class="c-aci"></i>Ácido (−)</span><span><i class="c-bas"></i>Básico (+)</span><span><i class="c-esp"></i>Especial</span><span><i class="c-stop"></i>Alto</span>
+    </div>
+  </div>
+</section>
+
+<!-- LABORATORIO -->
+<section class="panel" id="p-lab">
+  <div class="card">
+    <h2>Laboratorio de mutaciones</h2>
+    <p class="muted small">Toca una letra para seleccionarla y cámbiala, inserta o borra. Abajo verás qué le pasa a la proteína y qué tipo de mutación provocaste.</p>
+    <div class="row"><button class="btn ghost" id="labload">Usar el gen del simulador</button><button class="btn ghost" id="labreset">Deshacer todo</button></div>
+    <div class="bases" id="labbases"></div>
+    <div class="row" style="margin-top:12px">
+      <span class="small muted">Letra seleccionada →</span>
+      <button class="btn" data-b="A" style="background:var(--A)">A</button>
+      <button class="btn" data-b="T" style="background:var(--T)">T</button>
+      <button class="btn" data-b="C" style="background:var(--C)">C</button>
+      <button class="btn" data-b="G" style="background:var(--G);color:#2a2000">G</button>
+      <label class="small"><input type="checkbox" id="ins"> insertar antes (en vez de cambiar)</label>
+      <button class="btn ghost" id="del">Borrar letra</button>
+    </div>
+    <h3 style="margin-top:18px">Proteína original</h3><div class="chips" id="porig"></div>
+    <h3 style="margin-top:12px">Proteína mutada</h3><div class="chips" id="pmut"></div>
+    <div class="verdict" id="verdict" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- CODIGO -->
+<section class="panel" id="p-codigo">
+  <div class="card">
+    <h2>El código genético</h2>
+    <p class="muted small">Se lee en el ARNm, de tres en tres. Fila = 1.ª letra, columna = 2.ª letra, y dentro de cada casilla la 3.ª letra. Toca un codón para ver su aminoácido.</p>
+    <div class="row" style="margin-bottom:10px"><div class="grow"><label for="buscod">Buscar codón de ARNm</label><input type="text" id="buscod" maxlength="3" placeholder="Busca un codón, p. ej. AUG" autocapitalize="characters"></div></div>
+    <div class="explain" id="codinfo">Hay 64 codones: 61 indican un aminoácido y 3 (UAA, UAG, UGA) significan «alto». AUG es el codón de inicio y además codifica metionina.</div>
+    <div class="ctwrap" style="margin-top:12px"><div class="ctable" id="ctable"></div></div>
+  </div>
+</section>
+
+<!-- PRACTICA -->
+<section class="panel" id="p-practica">
+  <div class="card">
+    <h2>Practica</h2>
+    <p class="muted small">Esta es la hebra <b>codificante</b> de un gen. Escribe el ARNm y la proteína (abreviaturas de 3 letras separadas por guiones, p. ej. Met-Ala-Trp; el codón de alto no se escribe).</p>
+    <p style="font:700 22px 'JetBrains Mono';letter-spacing:3px;margin:10px 0" id="qseq"></p>
+    <label for="qrna">ARNm</label><input type="text" id="qrna" autocapitalize="characters" spellcheck="false" placeholder="AUG...">
+    <label for="qprot" style="display:block;margin-top:10px">Proteína</label><input type="text" id="qprot" spellcheck="false" placeholder="Met-...">
+    <div class="controls"><button class="btn" id="qcheck">Revisar</button><button class="btn ghost" id="qshow">Ver respuesta</button><button class="btn ghost" id="qnew">Otra</button></div>
+    <div class="explain" id="qfb" aria-live="polite">Pista: cambia cada T por U para obtener el ARNm; luego corta en grupos de 3 y busca cada codón en la tabla.</div>
+    <p class="small muted" id="qscore"></p>
+  </div>
+</section>
+
+<!-- GUIA -->
+<section class="panel" id="p-guia">
+  <div class="card guide">
+    <h2>Cómo sacarle provecho</h2>
+    <ol>
+      <li><b>Empieza con la met-encefalina</b> con «Siguiente ▶», un paso a la vez, leyendo la explicación de cada paso.</li>
+      <li><b>Predice antes de avanzar:</b> ¿qué letra pondrá la ARN polimerasa? ¿Qué aminoácido traerá el ARNt?</li>
+      <li>Prueba «Con letras antes del inicio» para ver que el ribosoma <b>busca el primer AUG</b>.</li>
+      <li>Compara las dos versiones del <b>gen de Huntington</b>: fíjate cuántas glutaminas (Gln) seguidas aparecen y lee la nota al final.</li>
+      <li>En <b>Mutaciones</b>, borra una letra cerca del inicio y observa el corrimiento del marco de lectura.</li>
+      <li>Termina con <b>Practica</b> hasta que hagas 5 seguidas sin errores.</li>
+    </ol>
+    <h3 style="margin-top:14px">Recordatorios clave</h3>
+    <ul>
+      <li>Pareo en el ADN: A–T y C–G. En el ARN, U toma el lugar de T (A–U).</li>
+      <li>El ARNm se copia de la hebra <b>molde</b>, así que es igual a la hebra <b>codificante</b> pero con U.</li>
+      <li>Un codón = 3 letras = 1 aminoácido. La lectura empieza en AUG y termina en UAA, UAG o UGA.</li>
+    </ul>
+    <h3 style="margin-top:14px">¿Y esto qué tiene que ver con la conducta?</h3>
+    <ul>
+      <li>Los <b>receptores</b>, <b>canales iónicos</b>, <b>transportadores</b> y <b>enzimas</b> de las neuronas son proteínas. Si un gen cambia, la proteína puede funcionar distinto.</li>
+      <li>La mayoría de los neurotransmisores (dopamina, serotonina) no son proteínas: los fabrican <b>enzimas</b>, que sí lo son. Los <b>neuropéptidos</b> (encefalinas, oxitocina) sí son cadenas cortas de aminoácidos.</li>
+      <li>La memoria a largo plazo requiere fabricar <b>proteínas nuevas</b> en las neuronas.</li>
+    </ul>
+    <p class="small muted">Simplificaciones: en células reales el pre-ARNm se procesa, por ejemplo mediante el corte de intrones, y la ARN polimerasa empieza en un promotor que aquí no se muestra. Las hebras de ADN son antiparalelas; el ARNm se sintetiza 5′→3′. Los neuropéptidos se obtienen de precursores más grandes; aquí se muestran con un AUG añadido. Las secuencias de HTT son ilustrativas y no sirven para diagnóstico. La metionina inicial puede eliminarse durante el procesamiento de proteínas.</p>
+    <h3>Para profundizar</h3>
+    <ul>
+      <li><a href="https://medlineplus.gov/genetics/understanding/howgeneswork/makingprotein/">MedlinePlus Genetics: How do genes direct the production of proteins?</a></li>
+      <li><a href="https://medlineplus.gov/genetics/condition/huntington-disease/">MedlinePlus Genetics: Huntington disease</a></li>
+    </ul>
+  </div>
+  <footer>Recurso educativo, no diagnóstico. <a href="../../">Volver a NeuroLab</a>.</footer>
+</section>
+</main>
+
+<script>
+(function(){
+const AAS="FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG", B="UCAG", CODE={};
+let k=0; for(const a of B)for(const b of B)for(const c of B)CODE[a+b+c]=AAS[k++];
+const INFO={
+ A:["Alanina","Ala","hid"],R:["Arginina","Arg","bas"],N:["Asparagina","Asn","pol"],D:["Ácido aspártico","Asp","aci"],
+ C:["Cisteína","Cys","pol"],Q:["Glutamina","Gln","pol"],E:["Ácido glutámico","Glu","aci"],G:["Glicina","Gly","esp"],
+ H:["Histidina","His","bas"],I:["Isoleucina","Ile","hid"],L:["Leucina","Leu","hid"],K:["Lisina","Lys","bas"],
+ M:["Metionina","Met","hid"],F:["Fenilalanina","Phe","hid"],P:["Prolina","Pro","esp"],S:["Serina","Ser","pol"],
+ T:["Treonina","Thr","pol"],W:["Triptófano","Trp","hid"],Y:["Tirosina","Tyr","pol"],V:["Valina","Val","hid"],
+ "*":["Alto","ALTO","stop"]};
+const CLSN={hid:"hidrofóbico",pol:"polar",aci:"ácido (carga −)",bas:"básico (carga +)",esp:"especial",stop:"señal de alto"};
+const $=id=>document.getElementById(id);
+const compDNA={A:"T",T:"A",C:"G",G:"C"}, compRNA={A:"U",U:"A",C:"G",G:"C"};
+const toRNA=s=>s.replace(/T/g,"U");
+function clean(s){return s.toUpperCase().replace(/\s/g,"");}
+function translate(dna){const m=toRNA(dna),s=m.indexOf("AUG");if(s<0)return{s:-1,aa:[],stop:false};const aa=[];let stop=false;
+ for(let p=s;p+3<=m.length;p+=3){const a=CODE[m.slice(p,p+3)];if(a==="*"){stop=true;break;}aa.push(a);}return{s,aa,stop};}
+const chip=(a,diff)=>`<span class="chip c-${INFO[a][2]}${diff?" diff":""}">${INFO[a][1]}</span>`;
+
+/* tabs */
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav.tabs button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",String(x===b));});
+ document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+b.dataset.tab));
+ if(b.dataset.tab==="lab"&&!labOrig)labLoad();
+ stop(); window.scrollTo({top:0});
+});
+
+/* ===== SIMULADOR ===== */
+const W=30, PAD=24, ROW={cod:PAD+6,tmp:PAD+40,rna:PAD+92,trna:PAD+132,aa:PAD+176};
+const LBL=[["ADN codificante 5′→3′",ROW.cod-2],["ADN molde 3′→5′",ROW.tmp+6],["ARNm 5′→3′",ROW.rna+6],["ARNt (anticodón)",ROW.trna],["Proteína",ROW.aa+2]];
+$("labels").innerHTML=LBL.map(([t,y])=>`<div style="top:${y}px">${t}</div>`).join("");
+let seq="",tmpl="",mrna="",events=[],idx=0,timer=null,lastIdx=-1;
+
+function buildEvents(){
+ const ev=[{t:"intro"}];
+ for(let i=0;i<seq.length;i++)ev.push({t:"tx",i});
+ ev.push({t:"txdone"});
+ const s=mrna.indexOf("AUG");
+ if(s<0){ev.push({t:"nostart"});return ev;}
+ ev.push({t:"start",s});
+ let n=0;
+ for(let p=s;p+3<=mrna.length;p+=3){const cod=mrna.slice(p,p+3),aa=CODE[cod];n++;ev.push({t:"tl",p,cod,aa,n});if(aa==="*")break;}
+ ev.push({t:"done"});
+ return ev;
+}
+function load(raw){
+ stop();
+ const c=clean(raw);
+ if(!/^[ATCG]+$/.test(c)||c.length<3||c.length>210){$("seqmsg").textContent="Escribe entre 3 y 210 bases de ADN (solo A, T, C o G; se permiten espacios). No se cargó la secuencia.";return false;}
+ seq=c; $("seq").value=c;
+ $("ctx").style.display="none";
+ tmpl=[...c].map(b=>compDNA[b]).join(""); mrna=toRNA(c);
+ $("seqmsg").textContent=`${c.length} bases cargadas.`;
+ events=buildEvents(); idx=0; lastIdx=-1;
+ $("track").style.width=(seq.length*W+PAD*2)+"px";
+ render(); $("scroll").scrollLeft=0;
+ return true;
+}
+function render(){
+ const e=events[idx];
+ const txN = e.t==="intro"?0 : e.t==="tx"?e.i+1 : seq.length;
+ const tlEv = events.slice(0,idx+1).filter(x=>x.t==="tl");
+ const startEv = events.slice(0,idx+1).find(x=>x.t==="start");
+ const inTl = !!startEv || e.t==="nostart";
+ const fresh = idx===lastIdx+1;
+ let h="";
+ const x=i=>PAD+i*W;
+ for(let i=0;i<seq.length;i++){
+  const d=inTl?" dim":"";
+  h+=`<div class="tile ${seq[i]}${d}" style="left:${x(i)}px;top:${ROW.cod}px">${seq[i]}</div>`;
+  h+=`<div class="tile ${tmpl[i]}${d}" style="left:${x(i)}px;top:${ROW.tmp}px">${tmpl[i]}</div>`;
+  if(i<txN){
+   const utr = startEv && i<startEv.s ? " utr":"";
+   const pop = fresh && e.t==="tx" && e.i===i ? " pop":"";
+   h+=`<div class="tile ${mrna[i]}${utr}${pop}" style="left:${x(i)}px;top:${ROW.rna}px">${mrna[i]}</div>`;
+  } else h+=`<div class="tile ghost" style="left:${x(i)}px;top:${ROW.rna}px">·</div>`;
+ }
+ if(e.t==="tx"){
+  h+=`<div class="marker pol" style="left:${x(e.i)-5}px;top:${ROW.cod-6}px;width:${W+6}px;height:${ROW.rna+36-ROW.cod+6}px"><b>ARN polimerasa</b></div>`;
+ }
+ // protein chain
+ tlEv.forEach((t,j)=>{
+  const left=x(t.p)+2, w=3*W-8;
+  if(j>0 && t.aa!=="*") h+=`<div class="bond" style="left:${left-8}px;top:${ROW.aa+15}px;width:12px"></div>`;
+  h+=`<div class="aa c-${INFO[t.aa][2]}" style="left:${left}px;top:${ROW.aa}px;width:${w}px">${INFO[t.aa][1]}</div>`;
+ });
+ if(e.t==="tl"){
+  if(e.aa!=="*"){
+  for(let q=0;q<3;q++){const b=compRNA[e.cod[q]];
+   h+=`<div class="tile ${b} pop" style="left:${x(e.p+q)}px;top:${ROW.trna}px">${b}</div>`;}
+  }
+  h+=`<div class="marker ribo" style="left:${x(e.p)-7}px;top:${ROW.rna-8}px;width:${3*W+10}px;height:${ROW.trna+38-ROW.rna+8}px"><b>Ribosoma</b></div>`;
+ }
+ $("track").innerHTML=h;
+ // stages
+ const st = e.t==="intro"?1 : (e.t==="tx"||e.t==="txdone")?2 : 3;
+ [1,2,3].forEach(n=>$("st"+n).classList.toggle("on",n===st));
+ $("explain").innerHTML=explain(e,tlEv);
+ // result
+ const done=e.t==="done";
+ if(done){const aa=tlEv.filter(t=>t.aa!=="*").map(t=>t.aa);
+  let run=0,best=0;aa.forEach(a=>{run=a==="Q"?run+1:0;best=Math.max(best,run);});
+  const pq=best>=10?`<div class="explain" style="border-left-color:var(--rna)">Tramo de <b>${best} glutaminas seguidas</b> (poliglutamina). Distintos codones pueden producir glutamina; este resultado por sí solo no identifica el gen HTT ni permite un diagnóstico.</div>`:"";
+  $("result").innerHTML=`${tlEv.some(t=>t.aa==="*")?"Cadena traducida":"Fragmento traducido sin codón de alto"} (${aa.length} aminoácidos):<div class="chips">${aa.map(a=>chip(a)).join("")}</div>${pq}`;
+ } else $("result").innerHTML="";
+ // scroll follow
+ let fx=null;
+ if(e.t==="tx")fx=x(e.i); else if(e.t==="tl")fx=x(e.p+1);
+ if(fx!==null){const sc=$("scroll");sc.scrollTo({left:Math.max(0,fx-sc.clientWidth/2),behavior:"smooth"});}
+ $("back").disabled=idx===0; $("next").disabled=idx>=events.length-1;
+ if(idx>=events.length-1)stop();
+ lastIdx=idx;
+}
+function explain(e,tlEv){
+ switch(e.t){
+  case "intro":return `<b>Paso 0.</b> Este es tu gen: dos hebras de ADN complementarias (A frente a T, C frente a G). Está guardado en el núcleo. Pulsa <b>Siguiente</b> o <b>Reproducir</b> para que la ARN polimerasa lo copie.`;
+  case "tx":{const t=tmpl[e.i],r=mrna[e.i];
+   return `<b>Transcripción · base ${e.i+1} de ${seq.length}.</b> La ARN polimerasa lee <b>${t}</b> en la hebra molde y añade <b>${r}</b> al ARNm.`+(t==="A"?` Ojo: frente a A, el ARN usa <b>U</b> (uracilo), no T.`:"");}
+  case "txdone":return `<b>Transcripción terminada.</b> Compara: el ARNm es idéntico a la hebra codificante, pero con <b>U</b> donde había T. Ahora el ARNm sale del núcleo hacia un ribosoma en el citoplasma.`;
+  case "nostart":return `<b>No hay ningún AUG</b> en este ARNm, así que el ribosoma no tiene dónde empezar y no se produce proteína. Prueba con una secuencia que contenga ATG.`;
+  case "start":return `<b>Inicio de la traducción.</b> El ribosoma recorre el ARNm hasta el primer <b>AUG</b> (posición ${e.s+1}). Desde ahí lee de 3 en 3: ese es el <b>marco de lectura</b>.`+(e.s>0?` Las ${e.s} letras anteriores no se traducen (aparecen atenuadas).`:"");
+  case "tl":{
+   if(e.aa==="*")return `<b>Codón ${e.n}: ${e.cod} = ALTO.</b> Ningún ARNt reconoce este codón. Un factor de liberación hace que el ribosoma suelte la proteína terminada.`;
+   const [nm,ab,cl]=INFO[e.aa], anti=[...e.cod].map(b=>compRNA[b]).join("");
+   return `<b>Codón ${e.n}: ${e.cod}.</b> Llega un ARNt con el anticodón <b>${anti}</b> (mostrado 3′→5′) y trae <b>${nm} (${ab})</b>, un aminoácido ${CLSN[cl]}.`+(e.n===1?` La traducción comienza con metionina, que puede eliminarse después.`:` Se une a la cadena con un <b>enlace peptídico</b>.`);}
+  case "done":{const last=tlEv[tlEv.length-1];const aa=tlEv.filter(t=>t.aa!=="*");
+   if(last&&last.aa==="*")return `<b>¡Proteína lista!</b> ${aa.length} aminoácidos en orden. Después se plegará en una forma 3D, y esa forma determina su función.`;
+   return `<b>Se acabó la secuencia sin un codón de alto.</b> El modelo produjo un fragmento de ${aa.length} aminoácidos; no muestra una terminación normal de la traducción.`;}
+ }
+}
+function speedMs(){return [1100,750,450,250,120][$("speed").value-1];}
+function tick(){ if(idx<events.length-1){idx++;render();} else stop(); }
+function play(){ if(idx>=events.length-1){idx=0;lastIdx=-1;} timer=setInterval(tick,speedMs()); $("play").textContent="⏸ Pausa"; tick(); }
+function stop(){ if(timer){clearInterval(timer);timer=null;} $("play").textContent="▶ Reproducir"; }
+$("play").onclick=()=>timer?stop():play();
+$("next").onclick=()=>{stop(); if(idx<events.length-1){idx++;render();}};
+$("back").onclick=()=>{stop(); if(idx>0){idx--;lastIdx=idx-2;render();}};
+$("reset").onclick=()=>{stop(); idx=0; lastIdx=-1; render(); $("scroll").scrollLeft=0;};
+$("speed").oninput=()=>{ if(timer){clearInterval(timer);timer=setInterval(tick,speedMs());} };
+$("cargar").onclick=()=>load($("seq").value);
+$("seq").addEventListener("keydown",ev=>{if(ev.key==="Enter")load($("seq").value);});
+const HTT5="ATGGCGACCCTGGAAAAGCTGATGAAGGCCTTCGAGTCCCTCAAGTCCTTC";
+const EX={
+ "ATGTATGGTGGCTTTATGTAA":"<b>Met-encefalina:</b> un neuropéptido que el cerebro usa como analgésico natural. Su parte activa es Tyr-Gly-Gly-Phe-Met y actúa sobre los mismos receptores que la morfina (receptores opioides).",
+ "ATGTGCTACATCCAGAACTGCCCCCTGGGCTGA":"<b>Oxitocina:</b> un péptido de 9 aminoácidos (Cys-Tyr-Ile-Gln-Asn-Cys-Pro-Leu-Gly) que participa en el parto, la lactancia y la conducta social y de apego.",
+ "CCATGTTTGGCAAATGA":"Fíjate en que el ribosoma ignora las letras antes del primer AUG.",
+ "HTT20":"<b>Gen HTT (huntingtina), versión típica.</b> Tras el inicio hay un tramo de CAG repetidos; cada CAG codifica glutamina (Gln). Por debajo de 27 repeticiones se considera normal.",
+ "HTT42":"<b>HTT, ejemplo ilustrativo con expansión.</b> La enfermedad de Huntington es hereditaria y neurodegenerativa. En HTT, 36–39 repeticiones se asocian a penetrancia reducida y 40 o más a penetrancia completa, aunque la edad de inicio varía. Este ejemplo no permite interpretar una prueba genética."
+};
+function exSeq(v){if(v==="HTT20")return HTT5+"CAG".repeat(20);if(v==="HTT42")return HTT5+"CAG".repeat(42);return v;}
+$("ej").onchange=()=>{const v=$("ej").value;if(load(exSeq(v))){const c=EX[v];$("ctx").style.display=c?"block":"none";$("ctx").innerHTML=c||"";}};
+$("seq").addEventListener("input",()=>{$("ctx").style.display="none";});
+function randomGene(nc){const cods=Object.keys(CODE).filter(c=>CODE[c]!=="*"&&c!=="AUG");const stops=["UAA","UAG","UGA"];
+ let s="AUG";for(let i=0;i<nc;i++)s+=cods[Math.floor(Math.random()*cods.length)];s+=stops[Math.floor(Math.random()*3)];return s.replace(/U/g,"T");}
+$("azar").onclick=()=>load(randomGene(3+Math.floor(Math.random()*5)));
+load($("seq").value);$("ctx").style.display="block";$("ctx").innerHTML=EX["ATGTATGGTGGCTTTATGTAA"];
+
+/* ===== LABORATORIO ===== */
+let labOrig="",labMut=[],labSel=0,labChanged=new Set();
+function labLoad(){labOrig=seq;labMut=[...seq];labSel=0;labChanged=new Set();labRender();}
+$("labload").onclick=labLoad;
+$("labreset").onclick=()=>{labMut=[...labOrig];labChanged=new Set();labSel=0;labRender();};
+document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{
+ const base=b.dataset.b;
+ if($("ins").checked){if(labMut.length>=210){$("verdict").textContent="El límite del modelo es de 210 bases.";return;}labMut.splice(labSel,0,base);shiftChanged(labSel,1);labChanged.add(labSel);}
+ else{labMut[labSel]=base;labChanged.add(labSel);}
+ labRender();
+});
+$("del").onclick=()=>{if(labMut.length<=3)return;labMut.splice(labSel,1);shiftChanged(labSel,-1);if(labSel>=labMut.length)labSel=labMut.length-1;labRender();};
+function shiftChanged(at,d){const n=new Set();labChanged.forEach(i=>{if(i>=at){if(d>0||i>at)n.add(i+d);}else n.add(i);});labChanged=n;}
+function labRender(){
+ const m=labMut.join(""), t=translate(m);
+ let h="";
+ labMut.forEach((b,i)=>{
+  if(t.s>=0 && i>t.s && (i-t.s)%3===0) h+=`<span class="gap"></span>`;
+  h+=`<button class="b tile ${b}${i===labSel?" sel":""}${labChanged.has(i)?" chg":""}" style="position:static;width:26px" data-i="${i}" aria-label="Base ${i+1}: ${b}" aria-pressed="${i===labSel}">${b}</button>`;
+ });
+ $("labbases").innerHTML=h;
+ $("labbases").querySelectorAll("[data-i]").forEach(el=>el.onclick=()=>{labSel=+el.dataset.i;labRender();});
+ const o=translate(labOrig);
+ $("porig").innerHTML=o.aa.map(a=>chip(a)).join("")+(o.stop?chip("*"):"")||'<span class="muted small">(sin proteína)</span>';
+ $("pmut").innerHTML=t.aa.map((a,i)=>chip(a,o.aa[i]!==a)).join("")+(t.stop?chip("*",t.aa.length!==o.aa.length):"")||'<span class="muted small">(sin proteína)</span>';
+ $("verdict").innerHTML=classify(o,t,labOrig,m);
+}
+function classify(o,t,a,b){
+ if(a===b)return `<h3>Sin mutaciones todavía</h3><p class="small" style="margin:4px 0 0">Selecciona una letra y cámbiala. Las letras están agrupadas en codones a partir del AUG.</p>`;
+ const dl=b.length-a.length;
+ const same=o.aa.join("")===t.aa.join("")&&o.stop===t.stop;
+ if(o.s>=0&&t.s<0)return v("Se perdió el codón de inicio","Ya no hay ningún AUG: el ribosoma no puede empezar y no se fabrica la proteína.");
+ let first=0;while(first<Math.min(a.length,b.length)&&a[first]===b[first])first++;
+ let suffix=0;while(suffix<a.length-first&&suffix<b.length-first&&a[a.length-1-suffix]===b[b.length-1-suffix])suffix++;
+ const removed=a.length-first-suffix, added=b.length-first-suffix;
+ if(dl!==0){
+  if(first>=o.s && o.s>=0 && first<o.s+o.aa.length*3 && (removed===0||added===0) && Math.abs(dl)%3!==0)
+   return v("Posible corrimiento del marco de lectura",`La inserción o deleción de ${Math.abs(dl)} base(s) en la región traducida desplaza el marco. El efecto observado depende también de los codones de inicio y alto.`);
+  return v("Inserción o deleción",`La longitud cambió en ${dl>0?"+":""}${dl} base(s). Compara las cadenas: el efecto depende de la posición, el inicio y los codones de alto.`);
+ }
+ if(o.s!==t.s)return v("Cambió el punto de inicio","El primer AUG está en otra posición o apareció por primera vez; compara las cadenas traducidas.");
+ if(same)return v("Cadena traducida sin cambios","La secuencia cambió, pero el modelo produce la misma cadena y el mismo estado de terminación. El cambio puede estar fuera de la región traducida o ser sinónimo.");
+ if(t.stop&&t.aa.length<o.aa.length)return v("Alto prematuro",`La traducción se detiene después de ${t.aa.length} aminoácidos, frente a ${o.aa.length} en el original.`);
+ if(o.stop&&(!t.stop||t.aa.length>o.aa.length))return v("Terminación modificada","El alto original ya no detiene la traducción en el mismo punto; compara la nueva cadena y su terminación.");
+ if(removed===1&&added===1){const i=o.aa.findIndex((x,j)=>t.aa[j]&&t.aa[j]!==x);
+  if(i>=0)return v("Cambio de aminoácido",`En la posición ${i+1}: <b>${INFO[o.aa[i]][0]}</b> → <b>${INFO[t.aa[i]][0]}</b>. Su efecto funcional depende del contexto.`);
+ }
+ return v("Cadena traducida distinta","Compara las secuencias y la terminación. Con varios cambios no se puede atribuir el resultado a una sola mutación.");
+}
+function v(t,d){return `<h3>${t}</h3><p class="small" style="margin:4px 0 0">${d}</p>`;}
+
+/* ===== TABLA ===== */
+function buildTable(){
+ let h=`<div></div>`+[...B].map(b=>`<div class="ch">${b}</div>`).join("");
+ for(const a of B){
+  h+=`<div class="ch">${a}</div>`;
+  for(const b of B){
+   h+=`<div class="cell">`+[...B].map(c=>{const cod=a+b+c,aa=CODE[cod];
+    return `<button class="cod" data-c="${cod}"><span>${cod}</span><em class="c-${INFO[aa][2]}">${INFO[aa][1]}</em></button>`;}).join("")+`</div>`;
+  }
+ }
+ $("ctable").innerHTML=h;
+ $("ctable").querySelectorAll(".cod").forEach(el=>el.onclick=()=>showCod(el.dataset.c));
+}
+function showCod(c){
+ document.querySelectorAll(".cod").forEach(el=>el.classList.toggle("hl",el.dataset.c===c));
+ const aa=CODE[c]; if(!aa){$("codinfo").textContent="Escribe 3 letras usando A, U, C o G.";return;}
+ const [nm,ab,cl]=INFO[aa];
+ const syn=Object.keys(CODE).filter(x=>CODE[x]===aa);
+ $("codinfo").innerHTML = aa==="*" ? `<b>${c}</b> es un codón de <b>alto</b>: indica el final de la proteína. Los tres codones de alto son UAA, UAG y UGA.`
+  : `<b>${c}</b> → <b>${nm} (${ab})</b>, aminoácido ${CLSN[cl]}.${c==="AUG"?" También es el <b>codón de inicio</b>.":""} ${syn.length>1?`Lo codifican ${syn.length} codones: ${syn.join(", ")}.`:"Es el único codón para este aminoácido."}`;
+}
+$("buscod").oninput=()=>{const c=$("buscod").value.toUpperCase();if(/^[AUCG]{3}$/.test(c))showCod(c);else{document.querySelectorAll(".cod").forEach(el=>el.classList.remove("hl"));$("codinfo").textContent="Escribe 3 letras usando A, U, C o G."; }};
+buildTable();
+
+/* ===== PRACTICA ===== */
+let q="",streak=0,qResolved=false;
+function newQ(){q=randomGene(2+Math.floor(Math.random()*3));qResolved=false;$("qseq").textContent=q.match(/.{1,3}/g).join(" ");$("qrna").value="";$("qprot").value="";
+ $("qfb").innerHTML="Pista: cambia cada T por U para obtener el ARNm; luego corta en grupos de 3 y busca cada codón en la tabla.";}
+function answer(){const t=translate(q);return{rna:toRNA(q),prot:t.aa.map(a=>INFO[a][1])};}
+$("qcheck").onclick=()=>{
+ if(qResolved){$("qfb").textContent="Esta pregunta ya está resuelta. Pulsa «Otra» para continuar.";return;}
+ const a=answer(), r=$("qrna").value.toUpperCase().replace(/\s/g,"");
+ const p=$("qprot").value.split("-").map(s=>s.trim().toLowerCase()).filter(Boolean);
+ const pOk=p.join("-")===a.prot.map(s=>s.toLowerCase()).join("-");
+ let msg="";
+ if(r.includes("T"))msg+=`<div class="bad">✗ ARNm: el ARN no tiene T; usa U.</div>`;
+ else if(r===a.rna)msg+=`<div class="ok">✓ ARNm correcto.</div>`;
+ else{let i=0;while(i<r.length&&r[i]===a.rna[i])i++;msg+=`<div class="bad">✗ ARNm: revisa a partir de la letra ${i+1}.</div>`;}
+ if(pOk)msg+=`<div class="ok">✓ Proteína correcta.</div>`;
+ else{const ex=a.prot.map(s=>s.toLowerCase());let i=0;while(i<p.length&&p[i]===ex[i])i++;
+  msg+=`<div class="bad">✗ Proteína: revisa el aminoácido ${i+1} (codón ${a.rna.slice(i*3,i*3+3)}).</div>`;}
+ const all=r===a.rna&&pOk; streak=all?streak+1:0;if(all)qResolved=true;
+ $("qfb").innerHTML=msg+(all?`<div style="margin-top:6px">¡Muy bien! Pulsa «Otra».</div>`:"");
+ $("qscore").textContent=streak?`Racha: ${streak} correcta(s) seguidas${streak>=5?" — ¡dominado!":""}`:"";
+};
+$("qshow").onclick=()=>{const a=answer();streak=0;qResolved=true;$("qscore").textContent="";
+ $("qfb").innerHTML=`ARNm: <b style="font-family:'JetBrains Mono'">${a.rna.match(/.{1,3}/g).join(" ")}</b><br>Proteína: <b>${a.prot.join("-")}</b> (y el último codón es de alto).`;};
+$("qnew").onclick=newQ;
+newQ();
+})();
+</script>
+</body>
+</html>

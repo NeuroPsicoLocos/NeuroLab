@@ -12,6 +12,12 @@ mediante el selector `ES | EN` o el parámetro `?lang=en`. Véase la [guía de i
 
 ## Laboratorios
 
+### Genes, proteínas y cerebro
+
+Ruta: `apps/genes-cerebro/`
+
+Simulador docente en español de transcripción, traducción y mutaciones, con tabla de codones y ejercicios. Usa secuencias ilustrativas y un modelo simplificado; no sirve para diagnóstico genético.
+
 ### Electrophysiology Lab (beta metodológica)
 
 Ruta: `apps/electrophysiology-lab/`

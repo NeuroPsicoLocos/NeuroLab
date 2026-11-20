@@ -5,6 +5,14 @@
   const SUPPORTED_LANGUAGES = new Set(["es", "en"]);
   const translations = {
     es: {
+      "portal.genes.status": "Material docente · ES",
+      "portal.genes.domain": "Genética · neurociencia",
+      "portal.genes.title": "Genes, proteínas y cerebro",
+      "portal.genes.description": "Explora la transcripción y la traducción paso a paso y compara los efectos de mutaciones en un modelo simplificado.",
+      "portal.genes.item1": "ADN, ARNm y proteína",
+      "portal.genes.item2": "Laboratorio de mutaciones y código genético",
+      "portal.genes.item3": "Ejercicios con retroalimentación · sin diagnóstico",
+      "portal.genes.open": "Abrir simulador",
       "portal.neuropsychiatry.status": "Portal docente · ES",
       "portal.neuropsychiatry.domain": "Neuropsiquiatría · razonamiento",
       "portal.neuropsychiatry.title": "Laboratorio de Neuropsiquiatría",
@@ -282,6 +290,14 @@
       "psp.export.studentNote": "La configuración y la verdad conocida se omiten de la exportación estudiante.",
     },
     en: {
+      "portal.genes.status": "Learning resource · ES",
+      "portal.genes.domain": "Genetics · neuroscience",
+      "portal.genes.title": "Genes, proteins and the brain",
+      "portal.genes.description": "Explore transcription and translation step by step and compare mutation effects in a simplified model. Content in Spanish.",
+      "portal.genes.item1": "DNA, mRNA and protein",
+      "portal.genes.item2": "Mutation lab and genetic code",
+      "portal.genes.item3": "Practice with feedback · not for diagnosis",
+      "portal.genes.open": "Open simulator (ES)",
       "portal.neuropsychiatry.status": "Teaching portal · Spanish",
       "portal.neuropsychiatry.domain": "Neuropsychiatry · reasoning",
       "portal.neuropsychiatry.title": "Neuropsychiatry Laboratory",
