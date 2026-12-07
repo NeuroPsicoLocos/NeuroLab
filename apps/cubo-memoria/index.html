@@ -2593,9 +2593,15 @@ function paint() {
 async function playLoop(s) {
   playing = true; paint();
   while (stopReq === s && pos < sol.length) {
+    const ms = spd();
+    const showPositions = R3 && matchMedia("(prefers-reduced-motion: reduce)").matches;
     animIdx = pos; paint();
-    await turn(sol[pos], spd());
+    await turn(sol[pos], ms);
     pos++; animIdx = -1; paint();
+    // With reduced motion, show stationary intermediate positions without rotating the cube.
+    if (showPositions && stopReq === s && pos < sol.length) {
+      await new Promise(resolve => setTimeout(resolve, Math.max(250, ms)));
+    }
   }
   if (stopReq === s) playing = false;
   paint();
