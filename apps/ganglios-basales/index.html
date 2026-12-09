@@ -24,10 +24,22 @@
  <marker id="exc" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#076267" stroke-width="2"/></marker>
  <marker id="inh" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M8 1V9" stroke="#9b3c22" stroke-width="2"/></marker>
 </defs>
-<path d="M38 207C7 158 34 85 72 64C108 22 162 19 222 20C271 17 296 33 326 49C367 22 405 15 461 20C553 18 619 63 620 148C648 240 613 343 574 370C516 412 423 393 384 365C354 342 343 323 325 303C301 323 294 347 259 364C190 407 98 386 60 338C37 307 24 260 38 207Z" fill="#eaf2f0" stroke="#c8ded9" stroke-width="2"/>
-<path d="M58 103C92 57 162 44 227 45M417 44C499 42 558 68 602 104M51 245C67 322 119 351 173 359M482 361C542 367 589 328 610 265" fill="none" stroke="#d3e5e1" stroke-width="8" stroke-linecap="round"/>
-<rect x="94" y="104" width="236" height="79" rx="29" fill="#e0daf4"/><text class="region-label" x="210" y="199">ESTRIADO DORSAL</text>
-<rect x="151" y="245" width="256" height="83" rx="30" fill="#d6ead9"/><text class="region-label" x="278" y="326">GLOBO PÁLIDO</text>
+<defs>
+ <linearGradient id="gb-tissue" x1="0%" y1="0%" x2="19%" y2="100%" gradientUnits="objectBoundingBox"><stop stop-color="#f5dbcb"/><stop offset=".56" stop-color="#eec8b5"/><stop offset="1" stop-color="#e1b09e"/></linearGradient>
+ <linearGradient id="gb-white" x1="0%" y1="0%" x2="0%" y2="100%" gradientUnits="objectBoundingBox"><stop stop-color="#fff9ef"/><stop offset="1" stop-color="#f5e3d3"/></linearGradient>
+ <linearGradient id="gb-plate" x1="0%" y1="0%" x2="100%" y2="100%" gradientUnits="objectBoundingBox"><stop stop-color="#fffdf7"/><stop offset="1" stop-color="#f5eeea"/></linearGradient>
+ <g id="gb-hemi">
+   <path d="M321 100C315 76 320 59 302 48C291 42 278 45 266 36C252 25 236 32 222 27C209 22 197 27 183 26C166 25 154 33 139 34C121 36 112 47 98 51C82 56 78 68 65 74C51 83 51 99 39 111C29 121 34 134 25 148C16 162 24 175 19 189C15 203 22 213 20 229C18 243 30 256 32 272C34 284 43 291 47 305C52 320 60 324 69 333C77 344 88 350 104 353C120 358 127 368 144 368C161 368 172 375 186 368C200 364 208 370 222 361C235 354 245 357 253 343C259 332 270 329 279 320C286 312 288 298 301 291C313 285 321 290 325 281L325 140Z" fill="url(#gb-tissue)" stroke="#aa7364" stroke-width="1.5"/>
+   <path d="M308 105C296 82 286 81 272 73C251 61 240 60 221 57C178 52 149 65 115 87C97 97 76 119 66 144C59 160 46 181 58 199C66 213 58 226 64 246C74 266 75 294 103 309C124 322 145 330 168 330C201 333 224 323 241 306C251 298 265 282 276 266C286 250 309 257 317 241C322 230 322 207 321 182L322 143Z" fill="url(#gb-white)" stroke="#bc8a76" stroke-opacity=".65"/>
+   <path d="M315 134C302 129 291 129 281 137C275 143 274 150 276 155C283 148 293 147 301 153C305 156 310 161 316 163C313 152 316 144 315 134Z" fill="#cfac9f" opacity=".95"/>
+   <path d="M287 264C273 273 274 290 266 302C259 313 244 318 239 331C257 329 274 313 281 301C287 291 302 286 307 279C300 272 294 267 287 264Z" fill="#c89181" opacity=".53"/>
+   <path d="M55 135C68 134 70 120 82 115M38 180C51 170 55 158 56 151M34 221C44 216 51 202 50 191M48 267C57 260 60 252 59 243M65 306C72 298 74 290 69 278M98 334C97 328 92 319 84 315M136 351C133 342 124 339 116 337M180 352C177 346 171 344 165 343M215 343C214 337 219 335 226 331M89 83C97 88 105 85 111 78M119 66C126 71 134 64 144 60M151 47C157 51 167 50 173 46M186 39C189 46 199 49 209 46M224 41C230 49 242 48 248 50M266 55C269 64 283 68 288 68" fill="none" stroke="#a16656" stroke-opacity=".58" stroke-width="2" stroke-linecap="round"/>
+ </g>
+</defs>
+<rect width="650" height="423" rx="18" fill="url(#gb-plate)"/>
+<g aria-hidden="true"><use href="#gb-hemi"/><use href="#gb-hemi" transform="translate(650 0) scale(-1 1)"/><path d="M325 51Q324 82 325 106M325 170V236" stroke="#fff8f0" stroke-width="3.5" stroke-linecap="round"/></g>
+<rect x="94" y="104" width="236" height="79" rx="29" fill="#e7def6" fill-opacity=".89" stroke="#c6b1dd"/><text class="region-label" x="107" y="213">ESTRIADO DORSAL</text>
+<rect x="151" y="245" width="256" height="87" rx="30" fill="#e3efdf" fill-opacity=".9" stroke="#b5cab0"/><text class="region-label" x="278" y="360">GLOBO PÁLIDO</text>
 <g fill="none" stroke-linecap="round">
  <path class="signal exc" data-signal="d" d="M288 86Q238 95 167 133" marker-end="url(#exc)"/>
  <path class="signal inh" data-signal="d" d="M171 162Q230 229 334 278" marker-end="url(#inh)"/>
