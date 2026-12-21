@@ -7,3 +7,13 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .back-link{position:fixed;bottom:12px;left:12px;z-index:30;background:#101512;color:#dfff00;padding:10px 14px;border:1px solid #59625c;font-size:12px;text-decoration:none}.educational-note{font-size:12px!important;line-height:1.5!important;color:#aeb6b1!important;max-width:760px}.screen{padding-bottom:80px}button:focus-visible,a:focus-visible{outline:3px solid #dfff00;outline-offset:4px}
+
+.language-control{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px clamp(16px,4vw,48px);background:#11141b;color:#f4f6ff}
+.language-control button{min-width:44px;min-height:44px;border:1px solid #9da4be;border-radius:6px;padding:0 8px;background:#202534;color:inherit;font:inherit}
+.language-control button[aria-pressed="true"]{background:#dbedff;color:#151a25;border-color:#dbedff}
+.language-control button:focus-visible{outline:2px solid #ffcf72;outline-offset:3px}
+.language-control button:disabled{cursor:default}
+
+/* Keep the language controls below the fixed laboratory header. */
+main{padding-block-start:72px}
+.language-control{position:sticky;top:72px;z-index:19}

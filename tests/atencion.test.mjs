@@ -12,8 +12,11 @@ test('attention is linked once in catalog and translated',async()=>{
 test('attention runtime is static, local, and includes licenses and disclaimers',async()=>{
  const html=await read('apps/laboratorio-atencion/index.html'),src=await read('apps/laboratorio-atencion/src/App.tsx');
  assert.match(html,/<html lang="es">/);assert.match(html,/<noscript>/);
- assert.match(src,/no son baremos/);assert.match(src,/href="\.\.\/\.\.\/#aprender"/);
- assert.doesNotMatch(src,/fetch\(|localStorage|sendBeacon|next\/|https:/);
+ assert.match(src,/no son baremos/);assert.match(src,/\.\.\/\.\.\/\?lang=\$\{lang\}#aprender/);
+ assert.doesNotMatch(src,/fetch\(|XMLHttpRequest|WebSocket|sendBeacon|next\//);
+ assert.deepEqual([...src.matchAll(/localStorage\.(\w+)\(([^)]+)\)/g)].map(m=>[m[1],m[2]]),[['getItem','localeKey'],['setItem','localeKey,next']]);
+ assert.match(src,/const localeKey="simulab-language-0\.1"/);
+ assert.deepEqual([...src.matchAll(/https:\/\/[^/`"']+/g)].map(m=>m[0]),['https://neurolab.neuropsicolocos.com']);
  for(const p of ['app.bundle.js','styles.css','licenses/react-LICENSE.txt','licenses/react-dom-LICENSE.txt','licenses/scheduler-LICENSE.txt'])await access(new URL('apps/laboratorio-atencion/'+p,root));
 });
 
