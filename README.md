@@ -1,5 +1,26 @@
 # Simu-LAB / NeuroLab
 
+**Interactive neuroscience for teaching and research · Neurociencias interactivas para docencia e investigación**
+
+[Open NeuroLab in English](https://neurolab.neuropsicolocos.com/?lang=en) · [Abrir NeuroLab en español](https://neurolab.neuropsicolocos.com/?lang=es) · [Academic portfolio / Portafolio académico](https://github.com/Hromo-parra/academic-cv)
+
+NeuroLab is a browser-based platform that distinguishes educational simulations from experimental signal analysis. Explore neural circuits, cellular electrophysiology and cognitive tasks; inspect documented assumptions and limitations, and use the research tools with appropriate expert review.
+
+## Featured demonstrations / Demostraciones destacadas
+
+| Module / Módulo | What to explore / Qué explorar |
+| --- | --- |
+| [Basal ganglia and thalamus](https://neurolab.neuropsicolocos.com/apps/ganglios-basales/?lang=en#talamo) · [Ganglios basales y tálamo](https://neurolab.neuropsicolocos.com/apps/ganglios-basales/?lang=es#talamo) | Direct, indirect and hyperdirect pathways, selectable thalamic references and a simplified relay model. / Vías, referencias talámicas seleccionables y modelo didáctico de relevo. |
+| [Action potentials](https://neurolab.neuropsicolocos.com/apps/nt-simulator/laboratorio-potenciales/?lang=en) · [Potenciales de acción](https://neurolab.neuropsicolocos.com/apps/nt-simulator/laboratorio-potenciales/?lang=es) | Stimulus, voltage, conductances, recovery and temporal summation in educational models. / Estímulo, voltaje, conductancias, recuperación y sumación. |
+| [Attention laboratory](https://neurolab.neuropsicolocos.com/apps/laboratorio-atencion/?lang=en) · [Laboratorio de atención](https://neurolab.neuropsicolocos.com/apps/laboratorio-atencion/?lang=es) | Guided cognitive challenges with educational feedback, not diagnosis. / Retos cognitivos con retroalimentación educativa, no diagnóstico. |
+| [Electrophysiology and PSP laboratories / Laboratorios de electrofisiología y PSP](https://neurolab.neuropsicolocos.com/) | Local experimental signal inspection and separate reproducible synthetic learning tasks. / Revisión local de señales y prácticas sintéticas reproducibles separadas. |
+
+These demonstrations are educational; they are not patient-specific predictions or clinical measurements. For research use, inspect the module documentation and validation limits. / Estas demostraciones son educativas; no son predicciones individuales ni mediciones clínicas.
+
+### Citation / Citación
+
+Cite the official NeuroLab repository, the exact commit or release used, and the original scientific sources listed in each module where applicable. A suggested software citation is: *NeuroPsicoLocos. Simu-LAB / NeuroLab*. https://github.com/NeuroPsicoLocos/NeuroLab (version or commit and access date). No DOI is claimed. / Cita el repositorio, la versión o commit y las fuentes originales del módulo; no se declara un DOI inexistente.
+
 Plataforma web abierta de NeuroPsicoLocos para simulación, análisis y docencia en neurociencias. El repositorio usa HTML, CSS y JavaScript modular y puede publicarse directamente con GitHub Pages. Electrophysiology Lab y PSP Lab incluyen además una copia clásica generada del código para permitir su apertura local directa.
 
 Sitio de producción: <https://neurolab.neuropsicolocos.com/>
@@ -7,7 +28,7 @@ Sitio de producción: <https://neurolab.neuropsicolocos.com/>
 Repositorio oficial: <https://github.com/NeuroPsicoLocos/NeuroLab>
 
 El portal separa dos experiencias: **Aprender**, con simulaciones, tutoría y verdad conocida; y **Analizar**, con
-datos experimentales, revisión manual y trazabilidad. El portal, PSP Lab y Electrophysiology Lab están disponibles en español e inglés
+datos experimentales, revisión manual y trazabilidad. El portal, PSP Lab, Electrophysiology Lab, Ganglios basales y tálamo, Potenciales de acción y Laboratorio de atención están disponibles en español e inglés
 mediante el selector `ES | EN` o el parámetro `?lang=en`. Véase la [guía de internacionalización](docs/I18N.md).
 
 ## Laboratorios
