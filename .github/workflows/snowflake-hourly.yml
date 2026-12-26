@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/snowflake-hourly.yml']
 permissions:
   contents: write
 concurrency:
@@ -22,7 +25,7 @@ jobs:
         with:
           ref: copo-gemelo-data
           path: records
-          fetch-depth: 0
+          fetch-depth: 1
       - name: Generate at most one observation per UTC hour
         run: python3 app/apps/copo-gemelo/snowflake.py records/state.json
       - name: Commit observation to the dedicated data branch
@@ -33,5 +36,4 @@ jobs:
           git add state.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Copo gemelo: registro horario'
-          git pull --rebase origin copo-gemelo-data
           git push origin HEAD:copo-gemelo-data
