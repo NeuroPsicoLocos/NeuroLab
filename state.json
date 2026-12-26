@@ -9,6 +9,14 @@
       "value": 40952,
       "nearest": null,
       "distance": null
+    },
+    {
+      "n": 2,
+      "slot": "2026-12-26T22:00:00Z",
+      "at": "2026-12-26T22:49:11.001496Z",
+      "value": 733,
+      "nearest": 1,
+      "distance": 8
     }
   ]
 }
