@@ -1,0 +1,37 @@
+name: Copo gemelo — hourly draw
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: snowflake-hourly-data
+  cancel-in-progress: false
+jobs:
+  draw:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: app
+      - uses: actions/checkout@v4
+        with:
+          ref: copo-gemelo-data
+          path: records
+          fetch-depth: 0
+      - name: Generate at most one observation per UTC hour
+        run: python3 app/apps/copo-gemelo/snowflake.py records/state.json
+      - name: Commit observation to the dedicated data branch
+        working-directory: records
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add state.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Copo gemelo: registro horario'
+          git pull --rebase origin copo-gemelo-data
+          git push origin HEAD:copo-gemelo-data
