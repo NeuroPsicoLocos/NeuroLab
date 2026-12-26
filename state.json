@@ -1,1 +1,14 @@
-{"schema":"snowflake-v2","bits":16,"draws":[]}
+{
+  "schema": "snowflake-v2",
+  "bits": 16,
+  "draws": [
+    {
+      "n": 1,
+      "slot": "2026-12-26T19:00:00Z",
+      "at": "2026-12-26T19:05:18.219924Z",
+      "value": 40952,
+      "nearest": null,
+      "distance": null
+    }
+  ]
+}
