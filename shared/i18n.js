@@ -5,6 +5,13 @@
   const SUPPORTED_LANGUAGES = new Set(["es", "en"]);
   const translations = {
     es: {
+      "portal.snow.status": "Experimento sintético · ES/EN",
+      "portal.snow.domain": "Probabilidad · simetría",
+      "portal.snow.title": "En busca del copo gemelo",
+      "portal.snow.description": "Una corrida compartida genera firmas geométricas cada hora sin detenerse. Explora coincidencias, posiciones, similitud y probabilidad; prueba también el modo acelerado local.",
+      "portal.snow.item1": "Curvas de acercamiento y récord histórico",
+      "portal.snow.item2": "Bitácora reproducible · sin datos naturales",
+      "portal.snow.open": "Buscar el copo gemelo",
       "portal.gb.domain": "Neuroanatomía · ES/EN",
       "portal.gb.title": "Ganglios basales",
       "portal.gb.desc": "Explora un corte coronal y compara las vías directa, indirecta e hiperdirecta en un circuito interactivo.",
@@ -412,6 +419,13 @@
       "psp.export.studentNote": "La configuración y la verdad conocida se omiten de la exportación estudiante.",
     },
     en: {
+      "portal.snow.status": "Synthetic experiment · ES/EN",
+      "portal.snow.domain": "Probability · symmetry",
+      "portal.snow.title": "In search of a twin snowflake",
+      "portal.snow.description": "A shared experiment generates geometric signatures every hour without stopping. Explore matches, positions, similarity and probability, or try the local accelerated mode.",
+      "portal.snow.item1": "Similarity curves and historical record",
+      "portal.snow.item2": "Reproducible log · no natural snow measurements",
+      "portal.snow.open": "Find the twin snowflake",
       "portal.gb.domain": "Neuroanatomy · ES/EN",
       "portal.gb.title": "Basal ganglia",
       "portal.gb.desc": "Explore a coronal slice and compare the direct, indirect, and hyperdirect pathways in an interactive circuit.",
