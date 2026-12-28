@@ -29,7 +29,7 @@ export class SignalPlot {
     this.canvas = canvas;
     this.result = null;
     this.units = { time: "ms", signal: "mV" };
-    this.labels = { time: "Tiempo", signal: "Señal" };
+    this.labels = { time: "Tiempo", signal: "Señal", empty: "Importa un archivo o carga la demostración" };
     this.layout = null;
     this.pointSelectionHandler = null;
     this.resizeObserver = new ResizeObserver(() => this.draw());
@@ -97,7 +97,7 @@ export class SignalPlot {
       context.fillStyle = "#687675";
       context.font = "500 15px system-ui";
       context.textAlign = "center";
-      context.fillText("Importa un archivo o carga la demostración", width / 2, height / 2);
+      context.fillText(this.labels.empty, width / 2, height / 2);
       return;
     }
 

@@ -6,6 +6,12 @@
 
 NeuroLab is a browser-based platform that distinguishes educational simulations from experimental signal analysis. Explore neural circuits, cellular electrophysiology and cognitive tasks; inspect documented assumptions and limitations, and use the research tools with appropriate expert review.
 
+## Bilingual development rule / Regla de desarrollo bilingüe
+
+Every new simulator must be designed in Spanish and English from the outset, using the same scientific engine, equations, parameters, units, initial values and validation criteria. Keep translations in the presentation layer, honor explicit `?lang=es` / `?lang=en` links and preserve language selection on navigation. Test equivalent outputs and warnings in both languages before acceptance. Label legacy Spanish-only experiences explicitly; a translated catalog card does not mean the simulator is translated.
+
+Todo nuevo simulador debe diseñarse desde su origen en español e inglés, con un único motor científico, las mismas ecuaciones, parámetros, unidades, valores iniciales y criterios de validación. Separar traducción de lógica científica, respetar los enlaces con idioma explícito, preservar la selección al navegar y comprobar resultados y advertencias equivalentes en ambos idiomas antes de aceptar. Identificar los módulos históricos disponibles únicamente en español: traducir una tarjeta no equivale a traducir el simulador.
+
 ## Featured demonstrations / Demostraciones destacadas
 
 | Module / Módulo | What to explore / Qué explorar |

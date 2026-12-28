@@ -5,6 +5,34 @@
   const SUPPORTED_LANGUAGES = new Set(["es", "en"]);
   const translations = {
     es: {
+      "portal.nav.aria": "Navegación principal",
+      "portal.nt.link": "Neurotransmisores · piloto educativo: sinapsis, receptores y farmacología (ES)",
+      "portal.cube.domain": "Neuropsicología · memoria visuoespacial",
+      "portal.cube.title": "Cubo y memoria visuoespacial",
+      "portal.cube.description": "Observa una secuencia de caras, repítela en el mismo orden o al revés y compara tus aciertos. También incluye un cubo libre en 3D.",
+      "portal.cube.item1": "Dos modalidades y longitud ajustable",
+      "portal.cube.item2": "Sin registro de respuestas ni puntuaciones clínicas",
+      "portal.cube.open": "Abrir reto de memoria",
+      "portal.language.domain": "Neuropsicología · lenguaje y desarrollo",
+      "portal.language.title": "Lenguaje y afasias",
+      "portal.language.description": "Tres sesiones para estudiar la neurobiología del lenguaje, su desarrollo y las afasias, con esquemas interactivos y razonamiento explicado.",
+      "portal.language.item1": "Mapa de la red del lenguaje y ocho síndromes afásicos",
+      "portal.language.item2": "Ocho casos ficticios con retroalimentación",
+      "portal.language.item3": "Bibliografía y presentación editable de 73 diapositivas",
+      "portal.language.audience": "Para estudiantes de Psicología · En español. Recurso educativo; no sustituye una evaluación clínica.",
+      "portal.language.open": "Estudiar lenguaje y afasias",
+      "portal.spanishOnly": "Solo español (ES)",
+      "portal.esEn": "Español e inglés (ES/EN)",
+      "portal.medula.title": "Médula · Atlas interactivo",
+      "portal.cube.status": "Experiencia didáctica · ES",
+      "portal.language.status": "Material docente · ES",
+      "ephys.demo.sheet": "Demostración",
+      "ephys.demo.time": "Tiempo (ms)",
+      "ephys.demo.signal": "Potencial (mV)",
+      "ephys.plot.empty": "Importa un archivo o carga la demostración",
+      "ephys.plot.viewTitle": "La vista de respuesta recorta la escala visual; el análisis conserva la traza completa.",
+      "ephys.correction.eventAria": "Evento POPS para corregir",
+      "ephys.correction.pointAria": "Punto POPS para corregir",
       "portal.countdown.status": "Especial de Año Nuevo · ES/EN",
       "portal.countdown.domain": "Actividad neuronal · sincronía",
       "portal.countdown.title": "NeuroCountdown 2027",
@@ -426,6 +454,34 @@
       "psp.export.studentNote": "La configuración y la verdad conocida se omiten de la exportación estudiante.",
     },
     en: {
+      "portal.nav.aria": "Main navigation",
+      "portal.nt.link": "Neurotransmitters · educational pilot: synapses, receptors and pharmacology (Spanish only)",
+      "portal.cube.domain": "Neuropsychology · visuospatial memory",
+      "portal.cube.title": "Cube and visuospatial memory",
+      "portal.cube.description": "Watch a sequence of faces, repeat it in the same or reverse order, and compare your correct responses. Includes a free 3D cube.",
+      "portal.cube.item1": "Two modes and adjustable sequence length",
+      "portal.cube.item2": "No response logging or clinical scoring",
+      "portal.cube.open": "Open memory challenge",
+      "portal.language.domain": "Neuropsychology · language and development",
+      "portal.language.title": "Language and aphasias",
+      "portal.language.description": "Three sessions studying the neurobiology and development of language and aphasia, with interactive diagrams and explanations.",
+      "portal.language.item1": "Language network map and eight aphasic syndromes",
+      "portal.language.item2": "Eight fictional cases with feedback",
+      "portal.language.item3": "References and editable 73-slide presentation",
+      "portal.language.audience": "For psychology students · In Spanish. Educational resource; not a substitute for clinical assessment.",
+      "portal.language.open": "Study language and aphasias",
+      "portal.spanishOnly": "Spanish only (ES)",
+      "portal.esEn": "Spanish and English (ES/EN)",
+      "portal.medula.title": "Spinal cord · Interactive atlas",
+      "portal.cube.status": "Learning experience · ES",
+      "portal.language.status": "Teaching material · ES",
+      "ephys.demo.sheet": "Demonstration",
+      "ephys.demo.time": "Time (ms)",
+      "ephys.demo.signal": "Potential (mV)",
+      "ephys.plot.empty": "Import a file or load the demonstration",
+      "ephys.plot.viewTitle": "The response view crops the visual scale; analysis retains the full trace.",
+      "ephys.correction.eventAria": "POPS event to correct",
+      "ephys.correction.pointAria": "POPS point to correct",
       "portal.countdown.status": "New Year's special · ES/EN",
       "portal.countdown.domain": "Neural activity · synchrony",
       "portal.countdown.title": "NeuroCountdown 2027",
@@ -1271,6 +1327,9 @@
       });
       root.querySelectorAll("[data-i18n-aria-label]").forEach((node) => {
         node.setAttribute("aria-label", t(node.dataset.i18nAriaLabel));
+      });
+      root.querySelectorAll("[data-i18n-title]").forEach((node) => {
+        node.setAttribute("title", t(node.dataset.i18nTitle));
       });
       root.querySelectorAll("[data-i18n-content]").forEach((node) => {
         node.setAttribute("content", t(node.dataset.i18nContent));

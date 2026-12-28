@@ -1226,7 +1226,7 @@
         this.canvas = canvas;
         this.result = null;
         this.units = { time: "ms", signal: "mV" };
-        this.labels = { time: "Tiempo", signal: "Señal" };
+        this.labels = { time: "Tiempo", signal: "Señal", empty: "Importa un archivo o carga la demostración" };
         this.layout = null;
         this.pointSelectionHandler = null;
         this.resizeObserver = new ResizeObserver(() => this.draw());
@@ -1294,7 +1294,7 @@
           context.fillStyle = "#687675";
           context.font = "500 15px system-ui";
           context.textAlign = "center";
-          context.fillText("Importa un archivo o carga la demostración", width / 2, height / 2);
+          context.fillText(this.labels.empty, width / 2, height / 2);
           return;
         }
     
@@ -1553,7 +1553,7 @@
     };
     
     const plot = new SignalPlot(document.querySelector("#signal-canvas"));
-    plot.setLabels({ time: t("ephys.plot.time"), signal: t("ephys.plot.signal") });
+    plot.setLabels({ time: t("ephys.plot.time"), signal: t("ephys.plot.signal"), empty: t("ephys.plot.empty") });
     const state = {
       workbook: null,
       result: null,
@@ -1794,7 +1794,7 @@
     
     function activeSignalChoices() {
       if (!state.source) return [];
-      if (state.source.type === "demo") return [{ index: 0, header: "Potencial (mV)" }];
+      if (state.source.type === "demo") return [{ index: 0, header: t("ephys.demo.signal") }];
       const sheet = state.workbook?.sheets[Number(elements.sheetSelect.value)];
       return sheet ? numericSignalColumns(sheet, Number(elements.timeSelect.value)) : [];
     }
@@ -2289,6 +2289,19 @@
       }
     }
     
+    function localizeDemoColumns() {
+      for (const [select, label] of [[elements.sheetSelect, "ephys.demo.sheet"], [elements.timeSelect, "ephys.demo.time"], [elements.signalSelect, "ephys.demo.signal"]]) {
+        if (select.options.length) select.options[0].textContent = t(label);
+      }
+    }
+    
+    function sourceColumnLabel(select) {
+      if (state.source?.type === "demo") {
+        return select === elements.timeSelect ? "Tiempo (ms)" : "Potencial (mV)";
+      }
+      return select.selectedOptions[0]?.textContent;
+    }
+    
     function loadDemo() {
       const trace = createDemoTrace();
       startReviewSession({ fileName: "demo_potencial_campo", fileSize: 0, lastModified: 0 });
@@ -2297,6 +2310,7 @@
       fillSelect(elements.sheetSelect, ["Demostración"]);
       fillSelect(elements.timeSelect, ["Tiempo (ms)"]);
       fillSelect(elements.signalSelect, ["Potencial (mV)"]);
+      localizeDemoColumns();
       elements.sheetSelect.disabled = true;
       elements.timeSelect.disabled = true;
       elements.signalSelect.disabled = true;
@@ -2317,8 +2331,8 @@
         exportedAt: new Date().toISOString(),
         source: state.source?.type === "demo" ? "synthetic_demo" : state.workbook?.fileName,
         sheet: state.source?.type === "demo" ? "Demostración" : state.workbook?.sheets[Number(elements.sheetSelect.value)]?.name,
-        timeColumn: elements.timeSelect.selectedOptions[0]?.textContent,
-        signalColumn: elements.signalSelect.selectedOptions[0]?.textContent,
+        timeColumn: sourceColumnLabel(elements.timeSelect),
+        signalColumn: sourceColumnLabel(elements.signalSelect),
         analysisMode: elements.analysisMode.value,
         settings: currentSettings(),
         fieldPotentialSettings: elements.analysisMode.value === "population-spike" ? currentFieldSettings() : null,
@@ -2336,7 +2350,7 @@
       link.href = URL.createObjectURL(blob);
       const sourceName = state.source?.type === "demo" ? "demo_potencial_campo.xlsx" : state.workbook?.fileName;
       const sheetName = state.source?.type === "demo" ? "Demostración" : state.workbook?.sheets[Number(elements.sheetSelect.value)]?.name;
-      const signalName = elements.signalSelect.selectedOptions[0]?.textContent;
+      const signalName = sourceColumnLabel(elements.signalSelect);
       link.download = `${buildTraceExportBaseName(sourceName, sheetName, signalName)}_config.json`;
       link.click();
       URL.revokeObjectURL(link.href);
@@ -2352,8 +2366,8 @@
         await exportAnalysisWorkbook({
           fileName: demo ? "demo_potencial_campo.xlsx" : state.workbook.fileName,
           sheetName: demo ? "Demostración" : sheet.name,
-          timeHeader: elements.timeSelect.selectedOptions[0]?.textContent,
-          signalHeader: elements.signalSelect.selectedOptions[0]?.textContent,
+          timeHeader: sourceColumnLabel(elements.timeSelect),
+          signalHeader: sourceColumnLabel(elements.signalSelect),
           result: state.result,
           fieldResult: state.fieldResult,
           settings: { ...currentSettings(), popsExportScope: "active" },
@@ -2481,7 +2495,7 @@
     }
     elements.dropZone.addEventListener("drop", (event) => openFile(event.dataTransfer.files[0]));
     window.addEventListener("simulab:languagechange", () => {
-      plot.setLabels({ time: t("ephys.plot.time"), signal: t("ephys.plot.signal") });
+      plot.setLabels({ time: t("ephys.plot.time"), signal: t("ephys.plot.signal"), empty: t("ephys.plot.empty") });
       if (!state.source) {
         setAnalysisModeUi();
         return;
@@ -2491,6 +2505,7 @@
         unit: unitLabels[state.inferredTimeUnit],
       });
       if (state.source.type === "demo") {
+        localizeDemoColumns();
         elements.traceTitle.textContent = t("ephys.results.syntheticTitle");
         elements.fileStatus.textContent = t("ephys.input.demoStatus");
       } else {
