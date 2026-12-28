@@ -5,6 +5,13 @@
   const SUPPORTED_LANGUAGES = new Set(["es", "en"]);
   const translations = {
     es: {
+      "portal.countdown.status": "Especial de Año Nuevo · ES/EN",
+      "portal.countdown.domain": "Actividad neuronal · sincronía",
+      "portal.countdown.title": "NeuroCountdown 2027",
+      "portal.countdown.description": "Cuenta regresiva real hasta la medianoche local con una red neuronal animada. Celebra 2027 con nuevas conexiones.",
+      "portal.countdown.item1": "Reloj local y ensayo de los últimos 12 s",
+      "portal.countdown.item2": "Ilustración conceptual · no es un registro neuronal",
+      "portal.countdown.open": "Abrir NeuroCountdown",
       "portal.snow.status": "Experimento sintético · ES/EN",
       "portal.snow.domain": "Probabilidad · simetría",
       "portal.snow.title": "En busca del copo gemelo",
@@ -419,6 +426,13 @@
       "psp.export.studentNote": "La configuración y la verdad conocida se omiten de la exportación estudiante.",
     },
     en: {
+      "portal.countdown.status": "New Year's special · ES/EN",
+      "portal.countdown.domain": "Neural activity · synchrony",
+      "portal.countdown.title": "NeuroCountdown 2027",
+      "portal.countdown.description": "A real-time countdown to local midnight with an animated neural network. Celebrate 2027 with new connections.",
+      "portal.countdown.item1": "Local clock and a preview of the last 12 seconds",
+      "portal.countdown.item2": "Conceptual visualization · not a neural recording",
+      "portal.countdown.open": "Open NeuroCountdown",
       "portal.snow.status": "Synthetic experiment · ES/EN",
       "portal.snow.domain": "Probability · symmetry",
       "portal.snow.title": "In search of a twin snowflake",
