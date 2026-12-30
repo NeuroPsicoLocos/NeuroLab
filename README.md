@@ -17,6 +17,8 @@ Todo nuevo simulador debe diseñarse desde su origen en español e inglés, con 
 | Module / Módulo | What to explore / Qué explorar |
 | --- | --- |
 | [Basal ganglia and thalamus](https://neurolab.neuropsicolocos.com/apps/ganglios-basales/?lang=en#talamo) · [Ganglios basales y tálamo](https://neurolab.neuropsicolocos.com/apps/ganglios-basales/?lang=es#talamo) | Direct, indirect and hyperdirect pathways, selectable thalamic references and a simplified relay model. / Vías, referencias talámicas seleccionables y modelo didáctico de relevo. |
+| [Thalamus](https://neurolab.neuropsicolocos.com/apps/talamo/?lang=en) · [Tálamo](https://neurolab.neuropsicolocos.com/apps/talamo/?lang=es) | Independent bilingual teaching atlas and illustrative relay model; original basal ganglia circuit preserved. / Atlas bilingüe independiente y modelo de relevo didáctico; circuito original preservado. |
+| [Hypothalamus](https://neurolab.neuropsicolocos.com/apps/hipotalamo/?lang=en) · [Hipotálamo](https://neurolab.neuropsicolocos.com/apps/hipotalamo/?lang=es) | Eight selectable functional regions and illustrative homeostatic scenarios; not a fitted physiological or diagnostic model. / Ocho regiones funcionales seleccionables y escenarios homeostáticos ilustrativos; no es un modelo fisiológico ajustado ni diagnóstico. |
 | [Action potentials](https://neurolab.neuropsicolocos.com/apps/nt-simulator/laboratorio-potenciales/?lang=en) · [Potenciales de acción](https://neurolab.neuropsicolocos.com/apps/nt-simulator/laboratorio-potenciales/?lang=es) | Stimulus, voltage, conductances, recovery and temporal summation in educational models. / Estímulo, voltaje, conductancias, recuperación y sumación. |
 | [Attention laboratory](https://neurolab.neuropsicolocos.com/apps/laboratorio-atencion/?lang=en) · [Laboratorio de atención](https://neurolab.neuropsicolocos.com/apps/laboratorio-atencion/?lang=es) | Guided cognitive challenges with educational feedback, not diagnosis. / Retos cognitivos con retroalimentación educativa, no diagnóstico. |
 | [Electrophysiology and PSP laboratories / Laboratorios de electrofisiología y PSP](https://neurolab.neuropsicolocos.com/) | Local experimental signal inspection and separate reproducible synthetic learning tasks. / Revisión local de señales y prácticas sintéticas reproducibles separadas. |
@@ -34,7 +36,7 @@ Sitio de producción: <https://neurolab.neuropsicolocos.com/>
 Repositorio oficial: <https://github.com/NeuroPsicoLocos/NeuroLab>
 
 El portal separa dos experiencias: **Aprender**, con simulaciones, tutoría y verdad conocida; y **Analizar**, con
-datos experimentales, revisión manual y trazabilidad. El portal, PSP Lab, Electrophysiology Lab, Ganglios basales y tálamo, Potenciales de acción y Laboratorio de atención están disponibles en español e inglés
+datos experimentales, revisión manual y trazabilidad. El portal, PSP Lab, Electrophysiology Lab, Ganglios basales, Tálamo, Hipotálamo, Potenciales de acción y Laboratorio de atención están disponibles en español e inglés
 mediante el selector `ES | EN` o el parámetro `?lang=en`. Véase la [guía de internacionalización](docs/I18N.md).
 
 ## Laboratorios

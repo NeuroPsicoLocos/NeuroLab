@@ -3,7 +3,7 @@ portalI18n.apply();
 portalI18n.bindLanguageControls();
 
 // Preserve the explicit language when opening a bilingual module.
-const bilingualRoutes = new Set(["apps/electrophysiology-lab/","apps/psp-lab/","apps/neurocountdown-2027/","apps/copo-gemelo/","apps/laboratorio-atencion/","apps/nt-simulator/laboratorio-potenciales/","apps/ganglios-basales/"]);
+const bilingualRoutes = new Set(["apps/electrophysiology-lab/","apps/psp-lab/","apps/neurocountdown-2027/","apps/copo-gemelo/","apps/laboratorio-atencion/","apps/nt-simulator/laboratorio-potenciales/","apps/ganglios-basales/","apps/talamo/","apps/hipotalamo/"]);
 function updateBilingualLinks() {
   document.querySelectorAll("a[href]").forEach((link) => {
     const href = link.getAttribute("href");
