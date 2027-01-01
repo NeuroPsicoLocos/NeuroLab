@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vygotsky × Lacan | Lenguaje, sujeto y desarrollo</title>
+  <meta name="description" content="Explorador interactivo sobre los vínculos entre Vygotsky y Lacan: lenguaje, mediación, sujeto, deseo y constitución psíquica." />
+  <style>
+    :root{
+      --bg:#0c1020;
+      --panel:#141a2f;
+      --panel-2:#1b2340;
+      --text:#f4f2ec;
+      --muted:#aeb6ca;
+      --vig:#56c7b7;
+      --lac:#d9789f;
+      --bridge:#f0c86a;
+      --line:rgba(255,255,255,.12);
+      --shadow:0 18px 50px rgba(0,0,0,.30);
+      --radius:22px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(86,199,183,.14), transparent 32%),
+        radial-gradient(circle at 100% 10%, rgba(217,120,159,.13), transparent 34%),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height:1.55;
+    }
+
+    .container{
+      width:min(1180px, 92vw);
+      margin:auto;
+    }
+
+    header{
+      min-height:90vh;
+      display:grid;
+      align-items:center;
+      position:relative;
+      overflow:hidden;
+      border-bottom:1px solid var(--line);
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:42px;
+      align-items:center;
+      padding:80px 0 64px;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 13px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      color:var(--muted);
+      background:rgba(255,255,255,.03);
+      font-size:.88rem;
+      letter-spacing:.05em;
+      text-transform:uppercase;
+    }
+
+    h1{
+      font-size:clamp(3.3rem, 8vw, 7.5rem);
+      line-height:.9;
+      margin:24px 0;
+      letter-spacing:-.055em;
+    }
+
+    .x{
+      color:var(--bridge);
+      font-weight:300;
+    }
+
+    .lead{
+      max-width:720px;
+      color:#cbd1df;
+      font-size:clamp(1.05rem, 1.8vw, 1.3rem);
+      margin-bottom:30px;
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+
+    .btn{
+      appearance:none;
+      border:1px solid var(--line);
+      background:var(--panel-2);
+      color:var(--text);
+      padding:13px 18px;
+      border-radius:13px;
+      text-decoration:none;
+      font-weight:700;
+      cursor:pointer;
+      transition:.25s ease;
+    }
+
+    .btn:hover{
+      transform:translateY(-2px);
+      border-color:rgba(255,255,255,.30);
+    }
+
+    .btn.primary{
+      background:linear-gradient(135deg,var(--vig),var(--lac));
+      color:#081018;
+      border:none;
+    }
+
+    .diagram-wrap{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .diagram{
+      width:min(500px, 100%);
+      aspect-ratio:1/1;
+      position:relative;
+      filter:drop-shadow(0 20px 40px rgba(0,0,0,.35));
+    }
+
+    .orb{
+      position:absolute;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      font-weight:800;
+      letter-spacing:-.02em;
+      border:1px solid rgba(255,255,255,.18);
+      backdrop-filter:blur(10px);
+      transition:.35s ease;
+    }
+
+    .orb span{
+      display:block;
+      font-size:.8rem;
+      color:rgba(255,255,255,.75);
+      font-weight:600;
+      margin-top:6px;
+      line-height:1.2;
+    }
+
+    .orb.vig{
+      width:58%;
+      height:58%;
+      left:2%;
+      top:18%;
+      background:rgba(86,199,183,.22);
+      box-shadow:inset 0 0 60px rgba(86,199,183,.16);
+    }
+
+    .orb.lac{
+      width:58%;
+      height:58%;
+      right:2%;
+      top:18%;
+      background:rgba(217,120,159,.22);
+      box-shadow:inset 0 0 60px rgba(217,120,159,.16);
+    }
+
+    .center-label{
+      position:absolute;
+      left:50%;
+      top:50%;
+      transform:translate(-50%,-50%);
+      z-index:2;
+      width:32%;
+      aspect-ratio:1/1;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      color:#17130a;
+      font-weight:900;
+      background:var(--bridge);
+      box-shadow:0 12px 40px rgba(240,200,106,.35);
+    }
+
+    section{
+      padding:82px 0;
+      border-bottom:1px solid var(--line);
+    }
+
+    .section-head{
+      max-width:800px;
+      margin-bottom:34px;
+    }
+
+    .kicker{
+      color:var(--bridge);
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      font-size:.78rem;
+      font-weight:800;
+    }
+
+    h2{
+      font-size:clamp(2.1rem, 5vw, 4.3rem);
+      line-height:1;
+      letter-spacing:-.04em;
+      margin:10px 0 14px;
+    }
+
+    .sub{
+      color:var(--muted);
+      font-size:1.05rem;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:22px;
+    }
+
+    .card{
+      background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow:var(--shadow);
+    }
+
+    .card h3{
+      margin:0 0 12px;
+      font-size:1.35rem;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:5px 10px;
+      border-radius:999px;
+      font-size:.76rem;
+      font-weight:800;
+      margin-bottom:14px;
+    }
+
+    .tag.vig{background:rgba(86,199,183,.16);color:#8ce4d8}
+    .tag.lac{background:rgba(217,120,159,.16);color:#f0a0c1}
+    .tag.bridge{background:rgba(240,200,106,.15);color:#f7d98e}
+
+    .compare{
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:16px;
+    }
+
+    .column-title{
+      font-weight:900;
+      font-size:1.1rem;
+      margin-bottom:14px;
+    }
+
+    .row-card{
+      padding:18px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:rgba(255,255,255,.025);
+      min-height:170px;
+    }
+
+    .row-card p{margin:.4rem 0;color:#c9cfdb}
+    .row-card strong{color:#fff}
+
+    .controls{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:22px;
+    }
+
+    .pill{
+      border:1px solid var(--line);
+      background:transparent;
+      color:var(--muted);
+      border-radius:999px;
+      padding:9px 14px;
+      cursor:pointer;
+      font-weight:700;
+    }
+
+    .pill.active{
+      color:#111522;
+      background:var(--bridge);
+      border-color:transparent;
+    }
+
+    .concept-stage{
+      min-height:290px;
+      padding:32px;
+      border-radius:var(--radius);
+      border:1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(86,199,183,.09), rgba(217,120,159,.09)),
+        var(--panel);
+      display:grid;
+      grid-template-columns:.75fr 1.25fr;
+      gap:28px;
+      align-items:center;
+    }
+
+    .big-word{
+      font-size:clamp(2.4rem, 6vw, 5.7rem);
+      line-height:.92;
+      letter-spacing:-.05em;
+      color:var(--bridge);
+      font-weight:900;
+    }
+
+    .concept-copy h3{font-size:1.7rem;margin:0 0 8px}
+    .concept-copy p{color:#cdd3df;margin:.55rem 0}
+
+    .thesis{
+      font-size:clamp(1.5rem, 3vw, 2.7rem);
+      line-height:1.18;
+      font-weight:800;
+      max-width:1000px;
+      margin:0;
+    }
+
+    .thesis em{
+      color:var(--bridge);
+      font-style:normal;
+    }
+
+    .prompt-box{
+      border-left:4px solid var(--bridge);
+      padding:22px 24px;
+      background:rgba(240,200,106,.07);
+      border-radius:0 18px 18px 0;
+      margin-top:28px;
+    }
+
+    footer{
+      padding:34px 0 50px;
+      color:var(--muted);
+      font-size:.9rem;
+    }
+
+    .small{
+      font-size:.86rem;
+      color:var(--muted);
+    }
+
+    @media(max-width:860px){
+      .hero,.grid-2,.concept-stage{grid-template-columns:1fr}
+      .compare{grid-template-columns:1fr}
+      header{min-height:auto}
+      .hero{padding-top:50px}
+      .diagram{max-width:420px}
+    }
+  #psyNav{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:rgba(12,25,42,.97);border:1px solid rgba(164,211,232,.24);border-radius:12px;color:#f2f5ff;font:600 13px system-ui;pointer-events:auto}
+#psyNav a{color:#98e2da;text-decoration:none;padding:7px 2px} #psyNav button{padding:7px 10px;background:#162a41;color:#e9f3f9;border:1px solid #647d92;border-radius:8px;cursor:pointer;font:inherit}
+#psyNav button[aria-pressed="true"]{background:#92e3d3;color:#10212c} #psyNav button:focus-visible,#psyNav a:focus-visible{outline:2px solid #f0c86a;outline-offset:2px}
+
+#psyNav{width:min(1180px,92vw);margin:14px auto 0} .source-note{font-size:.92rem;color:var(--muted);line-height:1.6}
+</style>
+</head>
+<body>
+<nav id="psyNav" aria-label="NeuroLab"><a id="psyHome" href="../../#thought-title">← NeuroLab</a><span id="psyLanguage" role="group"><button type="button" data-psy-lang="es">ES</button><button type="button" data-psy-lang="en">EN</button></span></nav>
+  <header>
+    <div class="container hero">
+      <div>
+        <div class="eyebrow">Psicología cultural × psicoanálisis estructural</div>
+        <h1>Vygotsky <span class="x">×</span><br>Lacan</h1>
+        <p class="lead">
+          Un mapa interactivo para explorar cómo el lenguaje, el otro y la mediación simbólica participan en la constitución del sujeto.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#puente">Explorar el puente</a>
+          <a class="btn" href="#conceptos">Ver conceptos</a>
+        </div>
+      </div>
+
+      <div class="diagram-wrap">
+        <div class="diagram" aria-label="Diagrama de intersección entre Vygotsky y Lacan">
+          <div class="orb vig">
+            Vygotsky
+            <span>mediación<br>desarrollo<br>interiorización</span>
+          </div>
+          <div class="orb lac">
+            Lacan
+            <span>significante<br>deseo<br>gran Otro</span>
+          </div>
+          <div class="center-label">SUJETO<br>EN EL<br>LENGUAJE</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="puente">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">El punto de encuentro</div>
+          <h2>El sujeto no nace aislado</h2>
+          <p class="sub">
+            En ambos autores, la vida psíquica se constituye en relación con sistemas simbólicos y con otros seres humanos.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="tag vig">Vygotsky</div>
+            <h3>La mente se forma socialmente</h3>
+            <p>
+              Las funciones psicológicas superiores aparecen primero en el plano interpersonal y después se reorganizan en el plano intrapsíquico.
+            </p>
+            <p class="small">Clave: mediación, herramientas culturales, habla interna y zona de desarrollo próximo.</p>
+          </article>
+
+          <article class="card">
+            <div class="tag lac">Lacan</div>
+            <h3>El sujeto emerge en el orden simbólico</h3>
+            <p>
+              El sujeto se constituye en una red de significantes que lo antecede. El lenguaje no es sólo un instrumento: estructura la experiencia y el deseo.
+            </p>
+            <p class="small">Clave: significante, gran Otro, deseo, falta y división subjetiva.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Comparación estructural</div>
+          <h2>Tres ejes de diálogo</h2>
+        </div>
+
+        <div class="compare">
+          <div class="row-card">
+            <div class="column-title" style="color:var(--vig)">Vygotsky</div>
+            <p><strong>Lenguaje:</strong> instrumento psicológico que reorganiza la cognición.</p>
+            <p><strong>Otro:</strong> mediador del aprendizaje y del desarrollo.</p>
+            <p><strong>Transformación:</strong> interiorización de prácticas sociales.</p>
+          </div>
+
+          <div class="row-card">
+            <div class="column-title" style="color:var(--bridge)">Puente</div>
+            <p><strong>Lenguaje:</strong> medio constitutivo, no simple canal.</p>
+            <p><strong>Otro:</strong> condición de posibilidad del sujeto.</p>
+            <p><strong>Transformación:</strong> pasaje de lo social a una organización psíquica singular.</p>
+          </div>
+
+          <div class="row-card">
+            <div class="column-title" style="color:var(--lac)">Lacan</div>
+            <p><strong>Lenguaje:</strong> estructura significante que divide al sujeto.</p>
+            <p><strong>Otro:</strong> lugar del código, de la ley y del deseo.</p>
+            <p><strong>Transformación:</strong> inscripción simbólica y producción de falta.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="conceptos">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Explorador conceptual</div>
+          <h2>Selecciona un concepto</h2>
+          <p class="sub">Cada botón muestra una lectura comparada y una posible articulación teórica.</p>
+        </div>
+
+        <div class="controls">
+          <button class="pill active" data-key="lenguaje">Lenguaje</button>
+          <button class="pill" data-key="otro">El otro</button>
+          <button class="pill" data-key="interiorizacion">Interiorización</button>
+          <button class="pill" data-key="deseo">Deseo</button>
+          <button class="pill" data-key="desarrollo">Desarrollo</button>
+        </div>
+
+        <div class="concept-stage">
+          <div class="big-word" id="conceptWord">Lenguaje</div>
+          <div class="concept-copy">
+            <h3 id="conceptTitle">No describe simplemente el mundo: lo organiza.</h3>
+            <p id="vigText"><strong>Vygotsky:</strong> el lenguaje funciona como herramienta de mediación y transforma la atención, la memoria y el pensamiento.</p>
+            <p id="lacText"><strong>Lacan:</strong> el sujeto queda inscrito en una cadena significante que organiza su experiencia y su deseo.</p>
+            <p id="bridgeText"><strong>Articulación:</strong> el lenguaje es simultáneamente práctica social, arquitectura cognitiva y estructura subjetivante.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Hipótesis integradora</div>
+          <h2>Una lectura posible</h2>
+        </div>
+
+        <p class="thesis">
+          El desarrollo psicológico puede pensarse como un proceso en el que el individuo <em>interioriza prácticas simbólicas</em>, pero esa interiorización nunca es neutral: produce una posición singular frente al lenguaje, al deseo y al otro.
+        </p>
+
+        <div class="prompt-box">
+          <strong>Pregunta para discusión:</strong><br>
+          ¿Podría la “interiorización” vygotskiana entenderse, desde Lacan, no sólo como adquisición de herramientas culturales, sino como entrada conflictiva al orden simbólico?
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Aplicación docente</div>
+          <h2>Ejemplo clínico-educativo</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="tag vig">Escena educativa</div>
+            <h3>Aprender a nombrar una emoción</h3>
+            <p>
+              Un niño aprende a reconocer y nombrar su malestar mediante el diálogo con adultos. La palabra actúa como mediador y reorganiza la experiencia afectiva.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="tag lac">Escena subjetiva</div>
+            <h3>Ser nombrado por el otro</h3>
+            <p>
+              Esa misma palabra no sólo clasifica una emoción: también inscribe al niño en expectativas, relatos familiares y significantes que pueden marcar su identidad.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Vygotsky × Lacan</strong><br>
+      <span id="psyFoot">Recurso didáctico para explorar lenguaje, desarrollo y constitución subjetiva.</span>
+      <p class="source-note" id="psyLimit">Beta docente · Autor: Héctor Romo-Parra. Comparación conceptual original, no equivalencia demostrada entre teorías. Ejemplo ficticio; sin validez clínica o psicométrica. Cambiar idioma reinicia el ejercicio.</p>
+      <p class="source-note"><a href="https://search.worldcat.org/title/Mind-in-society-%3A-the-development-of-higher-psychological-processes/oclc/1179555798">Vygotsky, <i>Mind in Society</i> (1978)</a> · <a href="https://wwnorton.co.uk/books/9780393317756-the-seminar-of-jacques-lacan-60e41b1b-7115-41dd-97ab-23bfd29d53b2">Lacan, Seminar XI</a> · <a href="../topological-lab/" id="psyCross">Topological Lab</a> · <a href="../mundo-interno/" id="psyKlein">Mundo interno</a></p>
+    </div>
+  </footer>
+
+  <script src="../../shared/i18n.js"></script>
+<script src="../../shared/psychoanalysis-language.js"></script>
+<script>
+window.psyStatic("header .eyebrow, header .lead, header .actions a, .orb span, .center-label, main .kicker, main h2, main .sub, main h3, main .card p, main .row-card p, main .column-title, main .pill, #conceptWord, #vigText, #lacText, #bridgeText, .thesis, .prompt-box, main .tag",["Cultural psychology × structural psychoanalysis", "An interactive map exploring how language, the other, and symbolic mediation participate in the constitution of the subject.", "Explore the bridge", "View concepts", "mediation<br>development<br>internalization", "signifier<br>desire<br>big Other", "SUBJECT<br>IN<br>LANGUAGE", "A point of encounter", "The subject does not emerge in isolation", "In both authors, psychic life is constituted in relation to symbolic systems and other human beings.", "Vygotsky", "The mind develops socially", "Higher psychological functions first appear on the interpersonal plane and are then reorganized on the intrapsychic plane.", "Key concepts: mediation, cultural tools, inner speech, and the zone of proximal development.", "Lacan", "The subject emerges in the symbolic order", "The subject is constituted within a network of signifiers that precedes it. Language is not merely a tool: it structures experience and desire.", "Key concepts: signifier, big Other, desire, lack, and subjective division.", "Structural comparison", "Three areas of dialogue", "Vygotsky", "<strong>Language:</strong> a psychological tool that reorganizes cognition.", "<strong>Other:</strong> mediator of learning and development.", "<strong>Transformation:</strong> internalization of social practices.", "Bridge", "<strong>Language:</strong> a constitutive medium, not merely a channel.", "<strong>Other:</strong> a condition of possibility for the subject.", "<strong>Transformation:</strong> a passage from the social to a singular psychic organization.", "Lacan", "<strong>Language:</strong> a signifying structure that divides the subject.", "<strong>Other:</strong> locus of code, law, and desire.", "<strong>Transformation:</strong> symbolic inscription and the production of lack.", "Concept explorer", "Select a concept", "Each button shows a comparative reading and a possible theoretical connection.", "Language", "The other", "Internalization", "Desire", "Development", "Language", "It does not simply describe the world: it organizes it.", "<strong>Vygotsky:</strong> language mediates and transforms attention, memory, and thought.", "<strong>Lacan:</strong> the subject is inscribed in a chain of signifiers that organizes experience and desire.", "<strong>Connection:</strong> language is simultaneously social practice, cognitive architecture, and a structure of subjectivation.", "Integrative hypothesis", "One possible reading", "Psychological development can be understood as a process in which the individual <em>internalizes symbolic practices</em>, but this internalization is never neutral: it produces a singular position in relation to language, desire and the other.", "<strong>Question for discussion:</strong><br>Could Vygotskian internalization be read, from Lacan's perspective, not only as the acquisition of cultural tools but as a conflictual entry into the symbolic order?", "Teaching application", "Clinical-educational example", "Educational scene", "Learning to name an emotion", "A child learns to recognize and name distress through dialogue with adults. The word acts as a mediator and reorganizes affective experience.", "Subjective scene", "Being named by the other", "The same word not only classifies an emotion; it also inscribes the child in expectations, family narratives, and signifiers that may shape identity."]);
+document.title = window.psyText('Vygotsky × Lacan | Lenguaje, sujeto y desarrollo','Vygotsky × Lacan | Language, subject and development');
+document.querySelector('meta[name=description]').content=window.psyText('Explorador interactivo de lenguaje, mediación y constitución subjetiva.','Interactive explorer of language, mediation, and subject formation.');
+document.querySelector('.diagram').setAttribute('aria-label',window.psyText('Diagrama de intersección entre Vygotsky y Lacan','Intersection diagram of Vygotsky and Lacan'));
+document.getElementById('psyFoot').textContent=window.psyText('Recurso didáctico para explorar lenguaje, desarrollo y constitución subjetiva.','Teaching resource exploring language, development, and subject formation.');
+document.getElementById('psyLimit').textContent=window.psyText('Beta docente · Autor: Héctor Romo-Parra. Comparación conceptual original, no equivalencia demostrada entre teorías. Ejemplo ficticio; sin validez clínica o psicométrica. Cambiar idioma reinicia el ejercicio.','Teaching beta · Author: Héctor Romo-Parra. Original conceptual comparison, not a demonstrated equivalence between theories. Fictional example; no clinical or psychometric validity. Changing language resets the activity.');
+document.getElementById('psyKlein').textContent=window.psyText('Mundo interno','Inner World');
+for(const id of ['psyCross','psyKlein']) document.getElementById(id).href+='?lang='+window.psyLang;
+
+</script>
+<script>
+    const concepts = {
+      lenguaje: {
+        word: "Lenguaje",
+        title: "No describe simplemente el mundo: lo organiza.",
+        vig: "<strong>Vygotsky:</strong> el lenguaje funciona como herramienta de mediación y transforma la atención, la memoria y el pensamiento.",
+        lac: "<strong>Lacan:</strong> el sujeto queda inscrito en una cadena significante que organiza su experiencia y su deseo.",
+        bridge: "<strong>Articulación:</strong> el lenguaje es simultáneamente práctica social, arquitectura cognitiva y estructura subjetivante."
+      },
+      otro: {
+        word: "El otro",
+        title: "La psique se constituye en una relación.",
+        vig: "<strong>Vygotsky:</strong> el otro guía, modela, sostiene y amplía las posibilidades de desarrollo.",
+        lac: "<strong>Lacan:</strong> el gran Otro es el lugar del lenguaje, la ley, las normas y los significantes que anteceden al sujeto.",
+        bridge: "<strong>Articulación:</strong> el otro no sólo enseña contenidos; ofrece las coordenadas simbólicas desde las cuales el sujeto puede pensarse."
+      },
+      interiorizacion: {
+        word: "Interiorización",
+        title: "Lo social se reorganiza como función psíquica.",
+        vig: "<strong>Vygotsky:</strong> las operaciones interpersonales se reconstruyen internamente y se convierten en herramientas de autorregulación.",
+        lac: "<strong>Lacan:</strong> la inscripción simbólica no es una copia interna del mundo social, sino una marca que divide y posiciona al sujeto.",
+        bridge: "<strong>Articulación:</strong> interiorizar implica apropiarse de una práctica, pero también quedar afectado por su estructura significante."
+      },
+      deseo: {
+        word: "Deseo",
+        title: "No todo aprendizaje responde a una necesidad consciente.",
+        vig: "<strong>Vygotsky:</strong> la motivación y el contexto social orientan la actividad y el aprendizaje.",
+        lac: "<strong>Lacan:</strong> el deseo se articula en el lenguaje y se organiza en relación con el deseo del otro.",
+        bridge: "<strong>Articulación:</strong> toda actividad de aprendizaje está atravesada por sentidos, demandas, identificaciones y expectativas."
+      },
+      desarrollo: {
+        word: "Desarrollo",
+        title: "Cambiar es entrar en nuevas formas de relación simbólica.",
+        vig: "<strong>Vygotsky:</strong> el desarrollo ocurre mediante participación guiada, mediación y apropiación cultural.",
+        lac: "<strong>Lacan:</strong> la constitución subjetiva no sigue una progresión lineal; incluye cortes, identificaciones y conflictos.",
+        bridge: "<strong>Articulación:</strong> el desarrollo puede verse como expansión de capacidades y, a la vez, como transformación de la posición subjetiva."
+      }
+    };
+
+    const conceptsEN = {"lenguaje": {"word": "Language", "title": "It does not simply describe the world: it organizes it.", "vig": "<strong>Vygotsky:</strong> language mediates and transforms attention, memory, and thought.", "lac": "<strong>Lacan:</strong> the subject is inscribed in a chain of signifiers that organizes experience and desire.", "bridge": "<strong>Connection:</strong> language is simultaneously social practice, cognitive architecture, and a structure of subjectivation."}, "otro": {"word": "The other", "title": "The psyche is constituted relationally.", "vig": "<strong>Vygotsky:</strong> the other guides, models, supports, and expands developmental possibilities.", "lac": "<strong>Lacan:</strong> the big Other is the locus of language, law, norms, and signifiers that precede the subject.", "bridge": "<strong>Connection:</strong> the other does not merely teach content; it offers symbolic coordinates through which the subject can think about itself."}, "interiorizacion": {"word": "Internalization", "title": "The social is reorganized as a psychic function.", "vig": "<strong>Vygotsky:</strong> interpersonal operations are reconstructed internally as tools for self-regulation.", "lac": "<strong>Lacan:</strong> symbolic inscription is not an internal copy of the social world, but a mark that divides and positions the subject.", "bridge": "<strong>Connection:</strong> internalization entails appropriating a practice while being affected by its signifying structure."}, "deseo": {"word": "Desire", "title": "Not all learning responds to a conscious need.", "vig": "<strong>Vygotsky:</strong> motivation and social context guide activity and learning.", "lac": "<strong>Lacan:</strong> desire is articulated in language and organized in relation to the other's desire.", "bridge": "<strong>Connection:</strong> learning is interwoven with meanings, demands, identifications, and expectations."}, "desarrollo": {"word": "Development", "title": "To change is to enter new forms of symbolic relation.", "vig": "<strong>Vygotsky:</strong> development occurs through guided participation, mediation, and cultural appropriation.", "lac": "<strong>Lacan:</strong> subjective constitution does not follow a linear progression; it involves breaks, identifications, and conflicts.", "bridge": "<strong>Connection:</strong> development may be viewed both as an expansion of capacities and as a transformation of the subjective position."}};
+    const buttons = document.querySelectorAll(".pill");
+    const word = document.getElementById("conceptWord");
+    const title = document.getElementById("conceptTitle");
+    const vig = document.getElementById("vigText");
+    const lac = document.getElementById("lacText");
+    const bridge = document.getElementById("bridgeText");
+
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        button.classList.add("active");
+        const c = (window.psyLang === "en" ? conceptsEN : concepts)[button.dataset.key];
+        word.textContent = c.word;
+        title.textContent = c.title;
+        vig.innerHTML = c.vig;
+        lac.innerHTML = c.lac;
+        bridge.innerHTML = c.bridge;
+      });
+    });
+  </script>
+</body>
+</html>

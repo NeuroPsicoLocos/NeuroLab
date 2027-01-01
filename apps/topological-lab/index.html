@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nudo Borromeo Interactivo 2.6 - NeuroPsicoLocos</title>
+  <style>
+    :root {
+      --bg: #050510;
+      --panel: rgba(8, 10, 24, 0.82);
+      --panel-strong: rgba(8, 10, 24, 0.94);
+      --text: #f2f5ff;
+      --muted: #aab3d6;
+      --real: #ff6666;
+      --simbolico: #66ccff;
+      --imaginario: #66ff99;
+      --sinthome: #ffd84d;
+      --accent: #ff3366;
+    }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    canvas {
+      display: block;
+    }
+
+    #ui {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    #panel {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      width: min(360px, calc(100vw - 36px));
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-left: 5px solid var(--accent);
+      border-radius: 18px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+      pointer-events: auto;
+      max-height: calc(100vh - 132px);
+      overflow-x: hidden;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.22) transparent;
+    }
+
+    #panelHeader {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px 10px;
+    }
+
+    #panel h1 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    #panel small {
+      display: block;
+      color: var(--muted);
+      margin-top: 4px;
+      font-size: 12px;
+    }
+
+    #collapse {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      color: white;
+      cursor: pointer;
+      font-weight: 900;
+      pointer-events: auto;
+    }
+
+    #panelBody {
+      padding: 0 16px 16px;
+      transition: max-height 0.25s ease, opacity 0.25s ease;
+      max-height: 620px;
+      opacity: 1;
+    }
+
+    #panel.collapsed #panelBody {
+      max-height: 0;
+      opacity: 0;
+      padding-bottom: 0;
+      overflow: hidden;
+    }
+
+    .legend {
+      display: grid;
+      gap: 7px;
+      margin: 8px 0 12px;
+    }
+
+    .legend button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 9px 10px;
+      cursor: pointer;
+      font: inherit;
+      pointer-events: auto;
+      text-align: left;
+    }
+
+    .legend button:hover {
+      background: rgba(255,255,255,0.12);
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: #06101d;
+      font-weight: 800;
+    }
+
+    .real { color: var(--real); }
+    .simbolico { color: var(--simbolico); }
+    .imaginario { color: var(--imaginario); }
+    .sinthome { color: var(--sinthome); }
+
+    .pill.real-bg { background: var(--real); }
+    .pill.simbolico-bg { background: var(--simbolico); }
+    .pill.imaginario-bg { background: var(--imaginario); }
+    .pill.sinthome-bg { background: var(--sinthome); }
+
+    #explanation {
+      background: rgba(0,0,0,0.28);
+      border-radius: 14px;
+      padding: 12px;
+      color: var(--text);
+      line-height: 1.35;
+      font-size: 13.5px;
+      min-height: 112px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    #explanation strong {
+      color: white;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    #desireBtn,
+    #otherBtn,
+    #geistBtn,
+    #fullReset {
+      grid-column: 1 / -1;
+    }
+
+    .controls button, #fullReset {
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 10px;
+      cursor: pointer;
+      font-weight: 800;
+      color: white;
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.12);
+      pointer-events: auto;
+    }
+
+    .controls button:hover, #fullReset:hover {
+      background: rgba(255,255,255,0.18);
+    }
+
+    #studentBtn {
+      background: linear-gradient(135deg, #654bff, #ff3366);
+      border: none;
+    }
+
+    #sinthomeBtn.active {
+      background: rgba(255,216,77,0.22);
+      border-color: rgba(255,216,77,0.55);
+      color: #ffe98b;
+    }
+
+    #otherBtn {
+      background: linear-gradient(135deg, rgba(102,204,255,0.22), rgba(255,255,255,0.10));
+      border-color: rgba(102,204,255,0.34);
+    }
+
+    #otherBtn.active {
+      color: #d8f2ff;
+      background: linear-gradient(135deg, rgba(102,204,255,0.42), rgba(139,124,255,0.28));
+      box-shadow: 0 0 20px rgba(102,204,255,0.20);
+    }
+
+    #geistBtn {
+      background: linear-gradient(135deg, rgba(255,184,77,0.22), rgba(255,20,147,0.16));
+      border-color: rgba(255,184,77,0.34);
+    }
+
+    #geistBtn.active {
+      color: #ffe5b8;
+      background: linear-gradient(135deg, rgba(255,184,77,0.42), rgba(255,20,147,0.26));
+      box-shadow: 0 0 20px rgba(255,184,77,0.20);
+    }
+
+    #fullReset {
+      width: 100%;
+      margin-top: 0;
+      background: rgba(255,51,102,0.22);
+      border-color: rgba(255,51,102,0.5);
+    }
+
+    #status {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      max-width: min(520px, calc(100vw - 36px));
+      background: rgba(0,0,0,0.72);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px;
+      padding: 10px 16px;
+      color: #ffcc00;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 800;
+      pointer-events: none;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    }
+
+    #help {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      max-width: min(360px, calc(100vw - 36px));
+      background: rgba(0,0,0,0.48);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #d8ddff;
+      padding: 9px 13px;
+      border-radius: 16px;
+      font-size: 12px;
+      line-height: 1.35;
+      pointer-events: none;
+    }
+
+    #tourCard {
+      position: absolute;
+      top: 50%;
+      right: 24px;
+      transform: translateY(-50%);
+      width: min(340px, calc(100vw - 48px));
+      background: var(--panel-strong);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-top: 4px solid #8b7cff;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.52);
+      pointer-events: auto;
+      display: none;
+    }
+
+    #tourCard h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    #tourCard p {
+      color: var(--muted);
+      margin: 0 0 14px;
+      line-height: 1.4;
+      font-size: 14px;
+    }
+
+    #tourCard button {
+      border: 0;
+      border-radius: 12px;
+      padding: 9px 12px;
+      cursor: pointer;
+      font-weight: 800;
+      color: white;
+      background: #654bff;
+      pointer-events: auto;
+      margin-right: 6px;
+    }
+
+    #tourCard button.secondary {
+      background: rgba(255,255,255,0.12);
+    }
+
+    .label {
+      color: white;
+      font-size: 18px;
+      font-weight: 900;
+      text-shadow: 0 2px 8px black;
+      background: rgba(0,0,0,0.52);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* ── Guía de conceptos ── */
+    #guideToggle {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 20;
+      pointer-events: auto;
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px;
+      padding: 10px 16px;
+      color: white;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    #guideToggle:hover { background: rgba(255,255,255,0.12); }
+
+    #guidePanel {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: min(380px, calc(100vw - 36px));
+      max-height: calc(100vh - 36px);
+      background: var(--panel-strong);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-top: 4px solid #8b7cff;
+      border-radius: 18px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+      pointer-events: auto;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 30;
+    }
+
+    #guidePanel.open { display: flex; }
+
+    #guidePanelHeader {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      flex-shrink: 0;
+    }
+    #guidePanelHeader h2 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    #guidePanelHeader small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 3px;
+    }
+    #guideClose {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      color: white;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    #guideScroll {
+      overflow-y: auto;
+      padding: 12px 14px 16px;
+      flex: 1;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.18) transparent;
+    }
+
+    .guide-section {
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    .guide-section-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 13px;
+      background: rgba(255,255,255,0.05);
+      border: none;
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      text-align: left;
+      gap: 8px;
+    }
+    .guide-section-header:hover { background: rgba(255,255,255,0.10); }
+    .guide-section-header .guide-chevron {
+      font-size: 10px;
+      color: var(--muted);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+    .guide-section.open .guide-chevron { transform: rotate(180deg); }
+
+    .guide-section-body {
+      display: none;
+      padding: 0 13px 13px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .guide-section.open .guide-section-body { display: block; }
+    .guide-section-body p { margin: 9px 0 0; }
+    .guide-section-body p:first-child { margin-top: 10px; }
+    .guide-section-body strong { color: white; }
+    .guide-section-body em { color: #c8d0ff; font-style: normal; font-weight: 600; }
+
+
+    /* ── Sistema deseo / objeto a ── */
+    #desireBtn {
+      background: linear-gradient(135deg, rgba(255,20,147,0.92), rgba(139,124,255,0.92));
+      border: none;
+    }
+
+    #desireBtn.active {
+      box-shadow: 0 0 22px rgba(255,20,147,0.42);
+      background: linear-gradient(135deg, #ff1493, #8b7cff);
+    }
+
+    #desirePanel {
+      margin-top: 12px;
+      padding: 11px;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255,20,147,0.18), transparent 46%),
+        rgba(255,20,147,0.075);
+      border: 1px solid rgba(255,20,147,0.26);
+      box-shadow: inset 0 0 28px rgba(255,20,147,0.06);
+    }
+
+    #desirePanel canvas {
+      width: 100%;
+      height: 138px;
+      display: block;
+      border-radius: 10px;
+      background: rgba(2,3,12,0.44);
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+
+    #desirePanel small {
+      color: var(--muted);
+      display: block;
+      margin-top: 8px;
+      font-size: 11.5px;
+      line-height: 1.35;
+    }
+
+    .object-a-label {
+      color: #ffd9ef;
+      font-size: 15px;
+      font-weight: 900;
+      text-shadow: 0 2px 9px black;
+      background: rgba(40,0,28,0.56);
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,20,147,0.42);
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .other-label,
+    .geist-label {
+      color: white;
+      font-size: 13px;
+      font-weight: 900;
+      text-shadow: 0 2px 10px black;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .other-label {
+      background: rgba(6,30,48,0.62);
+      border: 1px solid rgba(102,204,255,0.42);
+    }
+
+    .geist-label {
+      background: rgba(48,25,4,0.62);
+      border: 1px solid rgba(255,184,77,0.44);
+    }
+
+    .concept-note {
+      margin-top: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.06);
+      border-left: 3px solid #8b7cff;
+      color: #d8ddff;
+    }
+
+    @media (max-width: 720px) {
+      #guideToggle { top: 10px; right: 10px; bottom: auto; }
+      #guidePanel { top: 10px; right: 10px; left: 10px; width: auto; max-height: calc(100vh - 20px); }
+    }
+
+    /* ── Responsive original ── */
+    @media (max-width: 720px) {
+      #panel {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        width: 100vw;
+        max-height: min(58vh, 520px);
+        border-radius: 18px 18px 0 0;
+        border-left-width: 0;
+        border-top: 4px solid var(--accent);
+        overflow-y: auto;
+      }
+
+      #panelHeader {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: var(--panel-strong);
+        backdrop-filter: blur(14px);
+      }
+
+      #panelBody {
+        padding-bottom: 18px;
+      }
+
+      #panel h1 {
+        font-size: 16px;
+      }
+
+      #status {
+        left: 10px;
+        right: 10px;
+        bottom: calc(58vh + 10px);
+        border-radius: 16px;
+        font-size: 11px;
+      }
+
+      #help {
+        display: none;
+      }
+
+      #desirePanel canvas {
+        height: 112px;
+      }
+
+      .label,
+      .object-a-label {
+        font-size: 11px;
+      }
+
+      #tourCard {
+        top: auto;
+        right: 10px;
+        left: 10px;
+        bottom: 120px;
+        transform: none;
+        width: auto;
+      }
+    }
+  #psyNav{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:rgba(12,25,42,.97);border:1px solid rgba(164,211,232,.24);border-radius:12px;color:#f2f5ff;font:600 13px system-ui;pointer-events:auto}
+#psyNav a{color:#98e2da;text-decoration:none;padding:7px 2px} #psyNav button{padding:7px 10px;background:#162a41;color:#e9f3f9;border:1px solid #647d92;border-radius:8px;cursor:pointer;font:inherit}
+#psyNav button[aria-pressed="true"]{background:#92e3d3;color:#10212c} #psyNav button:focus-visible,#psyNav a:focus-visible{outline:2px solid #f0c86a;outline-offset:2px}
+
+#psyNav{position:relative;margin:10px 12px 0}
+#psyLimit{margin:7px 12px 0;color:#b8cfe0;font-size:11px;line-height:1.45}
+#virtualCuts{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0} #virtualCuts button{padding:7px;border:1px solid #7990a8;border-radius:8px;background:#142238;color:#fff;cursor:pointer}
+#psyReferences{color:#a2dadf;font-size:12px;padding:12px;line-height:1.5} #psyReferences a{color:#a2dadf}
+#psyError{display:none;color:#ffcb9c;margin:10px 12px}
+</style>
+</head>
+
+<body>
+  <div id="ui">
+    <section id="panel">
+<nav id="psyNav" aria-label="NeuroLab"><a id="psyHome" href="../../#thought-title">← NeuroLab</a><span id="psyLanguage" role="group"><button type="button" data-psy-lang="es">ES</button><button type="button" data-psy-lang="en">EN</button></span></nav>
+<p id="psyLimit">Beta docente · Representación conceptual, sin validez diagnóstica. Cambiar idioma reinicia.</p><p id="psyError" role="alert"></p>
+      <div id="panelHeader">
+        <div>
+          <h1>🌀 Nudo Borromeo 2.6</h1>
+          <small>Topología, Lacan y juego interactivo · NeuroPsicoLocos</small>
+        </div>
+        <button id="collapse" title="Minimizar panel">−</button>
+      </div>
+
+      <div id="panelBody">
+        <div class="legend">
+          <button data-topic="real"><span><b class="real">🔴 Real</b> — lo imposible de simbolizar</span><span class="pill real-bg">ver</span></button>
+          <button data-topic="simbolico"><span><b class="simbolico">🔵 Simbólico</b> — lenguaje, ley, estructura</span><span class="pill simbolico-bg">ver</span></button>
+          <button data-topic="imaginario"><span><b class="imaginario">🟢 Imaginario</b> — imagen, yo, espejo</span><span class="pill imaginario-bg">ver</span></button>
+          <button data-topic="sinthome"><span><b class="sinthome">🟡 Sinthome</b> — cuarto amarre posible</span><span class="pill sinthome-bg">extra</span></button>
+        </div>
+
+        <div id="explanation">
+          <strong>Idea central:</strong><br>
+          El nudo borromeo no une cada anilla por separado. Su fuerza está en la estructura completa:
+          si una anilla se corta, las otras dos dejan de sostenerse.
+        </div>
+
+        <div class="controls">
+          <button id="studentBtn">▶ Modo estudiante</button>
+          <button id="sinthomeBtn">🟡 Añadir Sinthome</button>
+          <button id="desireBtn">🎯 Activar deseo</button>
+          <button id="otherBtn">◇ Mostrar Gran Otro</button>
+          <button id="geistBtn">∿ Activar Geist</button>
+          <button id="fullReset">⟳ Reiniciar estructura</button>
+        </div>
+
+        <div id="virtualCuts" role="group" aria-label="Cortar registro"><button type="button" data-cut="real">✂ R</button><button type="button" data-cut="simbolico">✂ S</button><button type="button" data-cut="imaginario">✂ I</button><button type="button" data-cut="sinthome">✂ Sinthome</button></div>
+        <div id="desirePanel">
+          <canvas id="desireChart" width="320" height="150" aria-label="Gráfico dinámico del deseo"></canvas>
+          <small>📊 Dinámica del deseo: búsqueda, falta y retorno. El objeto <em>a</em> causa el movimiento, no lo cierra.</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Botón para abrir guía -->
+    <button id="guideToggle" title="Guía de conceptos">📖 <span>Guía</span></button>
+
+    <!-- Panel lateral de guía conceptual -->
+    <div id="guidePanel">
+      <div id="guidePanelHeader">
+        <div>
+          <h2>📖 Guía conceptual</h2>
+          <small>Lacan para principiantes · Topología del sujeto</small>
+        </div>
+        <button id="guideClose" title="Cerrar">×</button>
+      </div>
+      <div id="guideScroll">
+
+        <div class="guide-section open">
+          <button class="guide-section-header">
+            <span>1 · Los tres registros: RSI</span>
+            <span class="guide-chevron">▼</span>
+          </button>
+          <div class="guide-section-body">
+            <p>Toda experiencia humana se organiza mediante tres registros inseparables. Ninguno domina a los otros: el sujeto existe <strong>únicamente porque los tres permanecen enlazados</strong>.</p>
+            <p><em>🔴 Real</em> — No es la realidad física. Es aquello que no puede simbolizarse completamente. Siempre queda fuera de nuestras explicaciones: el trauma, el cuerpo, el goce. Por eso se representa como un agujero.</p>
+            <p><em>🔵 Simbólico</em> — El registro del lenguaje, las leyes, la cultura, los nombres y las normas. Cuando aprendemos un idioma no solo aprendemos palabras: aprendemos una forma completa de interpretar el mundo.</p>
+            <p><em>🟢 Imaginario</em> — El mundo de las imágenes: la identidad, el reconocimiento frente al espejo, la idea de «quién soy». No es falso, pero tampoco constituye toda la realidad.</p>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <button class="guide-section-header">
+            <span>2 · ¿Por qué la topología?</span>
+            <span class="guide-chevron">▼</span>
+          </button>
+          <div class="guide-section-body">
+            <p>La geometría estudia figuras exactas. La <strong>topología</strong> estudia propiedades que permanecen aunque una figura se estire o deforme.</p>
+            <p>Por ejemplo: una taza y una rosquilla poseen un solo agujero. Desde la topología son <em>equivalentes</em>.</p>
+            <p>Para Lacan esto fue una revolución: el inconsciente no debía entenderse como un órgano, sino como una <strong>estructura</strong>. La topología fue el lenguaje matemático que eligió para describirla.</p>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <button class="guide-section-header">
+            <span>3 · La banda de Möbius</span>
+            <span class="guide-chevron">▼</span>
+          </button>
+          <div class="guide-section-body">
+            <p>La banda de Möbius se obtiene girando media vuelta una tira de papel antes de unir sus extremos. Sorprendentemente <strong>posee una sola superficie</strong>: no existe una cara interna y otra externa.</p>
+            <p>Lacan la usa para mostrar que el sujeto tampoco posee una frontera absoluta entre «adentro» y «afuera». Gran parte de lo que creemos más íntimo — nuestros pensamientos, deseos — proviene del lenguaje, la cultura y el Otro.</p>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <button class="guide-section-header">
+            <span>4 · El toro y el deseo</span>
+            <span class="guide-chevron">▼</span>
+          </button>
+          <div class="guide-section-body">
+            <p>El toro no es otra cosa que una rosquilla. Lo importante no es la masa: <strong>lo importante es el agujero</strong>. Ese agujero nunca desaparece, aunque el toro crezca.</p>
+            <p>Lacan propone que el deseo funciona igual: nunca deseamos simplemente un objeto, sino <em>alrededor de una falta</em>. Cuando obtenemos lo que queríamos aparece de inmediato un nuevo deseo. No porque exista un defecto, sino porque el deseo está estructurado alrededor de un vacío imposible de llenar definitivamente.</p>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <button class="guide-section-header">
+            <span>5 · El nudo borromeo</span>
+            <span class="guide-chevron">▼</span>
+          </button>
+          <div class="guide-section-body">
+            <p>Está formado por tres anillas. Cada una sostiene a las otras dos. <strong>Si una se rompe, todas quedan libres</strong>: eso es lo que puedes explorar en esta visualización.</p>
+            <p>La idea central es que no «tenemos» un nudo. <em>Somos ese nudo</em>. No somos seres completamente cerrados ni coherentes: somos estructuras que intentan mantenerse unidas.</p>
+            <p>→ Haz clic sobre una anilla para ver qué sucede.</p>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <button class="guide-section-header">
+            <span>6 · El Sinthome</span>
+            <span class="guide-chevron">▼</span>
+          </button>
+          <div class="guide-section-body">
+            <p>¿Qué ocurre cuando el nudo amenaza con deshacerse? Lacan introduce un <strong>cuarto elemento</strong>: el Sinthome (grafía antigua de «síntoma»).</p>
+            <p>No es simplemente un trastorno. Es una <em>solución singular</em>: aquello que cada persona inventa para mantener unida su estructura. Para James Joyce fue la escritura. Para otros puede ser la música, el arte, un ritual cotidiano.</p>
+            <p>El Sinthome <strong>no elimina el conflicto</strong>: permite vivir con él.</p>
+            <p>→ Activa el Sinthome en el panel izquierdo y vuelve a cortar una anilla.</p>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <button class="guide-section-header">
+            <span>7 · El objeto <em>a</em></span>
+            <span class="guide-chevron">▼</span>
+          </button>
+          <div class="guide-section-body">
+            <p>Quizá el concepto más famoso de Lacan. El <strong>objeto <em>a</em></strong> no es un objeto material ni una persona. No es aquello que deseamos: es <em>la causa del deseo</em>.</p>
+            <p>Creemos que deseamos un objeto. En realidad deseamos aquello que imaginamos que ese objeto contiene. Cuando finalmente lo obtenemos descubrimos que la falta continúa — y el deseo encuentra un nuevo destino. Por eso el deseo nunca termina.</p>
+            <p>Una buena metáfora: un planeta girando alrededor de una estrella. El planeta nunca cae sobre ella; simplemente continúa orbitando. Así funciona el deseo: su movimiento es precisamente lo que mantiene vivo al sujeto.</p>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <button class="guide-section-header">
+            <span>8 · El deseo: cazar lo imposible</span>
+            <span class="guide-chevron">▼</span>
+          </button>
+          <div class="guide-section-body">
+            <p>En esta versión puedes activar el <strong>Modo deseo</strong>. Aparece un punto rosa: el objeto <em>a</em>. La consigna parece simple: capturarlo.</p>
+            <p>Pero cada acercamiento produce desplazamiento. El objeto <em>a</em> no funciona como premio final, sino como <strong>causa</strong>: organiza la órbita, mantiene la búsqueda y revela la falta alrededor de la cual se mueve el sujeto.</p>
+            <p>→ Pulsa <em>🎯 Activar deseo</em> y haz clic cerca del objeto <em>a</em>. Verás una estela y una traza de partículas: no es captura, es resto de movimiento.</p>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <button class="guide-section-header">
+            <span>9 · Puentes con la neurociencia</span>
+            <span class="guide-chevron">▼</span>
+          </button>
+          <div class="guide-section-body">
+            <p>Lacan no hacía neurociencia, y la neurociencia no confirma literalmente el psicoanálisis. Esta sección funciona como <strong>puente conceptual</strong>, no como equivalencia anatómica ni prueba causal.</p>
+            <p><em>Conectividad.</em> Las redes cerebrales pueden estudiarse como grafos: nodos, conexiones, comunidades y trayectorias dinámicas. Esto dialoga con la idea de estructura sin reducir el sujeto a un circuito aislado.</p>
+            <p><em>Topología.</em> Herramientas como la homología persistente permiten describir cavidades, ciclos y formas globales en datos complejos. Aquí la palabra «agujero» es matemática; no debe confundirse con una lesión ni con una localización cerebral literal.</p>
+            <p><em>Deseo y anticipación.</em> En neurociencia afectiva, los sistemas dopaminérgicos se asocian con anticipación, saliencia, aprendizaje por predicción y búsqueda. Eso resuena con el deseo como movimiento, aunque no equivale al objeto <em>a</em>.</p>
+            <div class="concept-note">Precaución docente: esta visualización es una simplificación topológica. Sirve para pensar relaciones entre estructura, falta y movimiento; no representa anatomía cerebral real.</div>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <button class="guide-section-header">
+            <span>10 · El Gran Otro</span>
+            <span class="guide-chevron">▼</span>
+          </button>
+          <div class="guide-section-body">
+            <p>El <strong>Gran Otro</strong> no es otra persona concreta. Designa el lugar desde donde el lenguaje, la ley y los significantes parecen venir al sujeto: familia, cultura, instituciones, nombres, prohibiciones y autorizaciones.</p>
+            <p>En esta visualización aparece como un campo exterior al nudo. No se agrega como cuarta anilla porque no cumple la misma función que el Sinthome: opera como <em>lugar simbólico</em>, no como amarre suplementario.</p>
+            <p>→ Pulsa <em>◇ Mostrar Gran Otro</em>. Verás un campo azul alrededor de la estructura y vectores hacia el registro Simbólico.</p>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <button class="guide-section-header">
+            <span>11 · Geist: devenir y mediación</span>
+            <span class="guide-chevron">▼</span>
+          </button>
+          <div class="guide-section-body">
+            <p><strong>Geist</strong> se toma aquí en sentido hegeliano amplio: espíritu, proceso histórico, mediación, negatividad y transformación. No equivale al Gran Otro lacaniano.</p>
+            <p>Mientras el Gran Otro marca el lugar del significante, Geist se representa como una corriente dinámica: no fija una ley, sino que muestra movimiento, conflicto, retorno y transformación de la experiencia.</p>
+            <p>→ Pulsa <em>∿ Activar Geist</em>. La corriente ámbar atraviesa el campo sin convertirse en una nueva anilla del nudo.</p>
+            <div class="concept-note">Precaución conceptual: esta capa es comparativa y docente. No afirma identidad entre Lacan y Hegel; muestra una tensión útil entre estructura simbólica y proceso histórico.</div>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <button class="guide-section-header">
+            <span>✦ La pregunta de Lacan</span>
+            <span class="guide-chevron">▼</span>
+          </button>
+          <div class="guide-section-body">
+            <p>Lacan cambió una pregunta clásica. No preguntó: <em>«¿Qué hay dentro de la mente?»</em></p>
+            <p>Preguntó: <strong>«¿Cómo está enlazada la experiencia humana?»</strong></p>
+            <p>Desde esa perspectiva, el sujeto no es una colección de órganos psicológicos. Es una estructura donde el lenguaje, la imagen y aquello imposible de representar permanecen anudados.</p>
+          </div>
+        </div>
+
+        <div id="psyReferences"><p id="psyRefNote">Héctor Romo-Parra · recurso docente. La curva y los amarres son ilustraciones, no mediciones, ni demostraciones de equivalencia neurobiológica o de propiedades matemáticas de la malla. Las preguntas de la guía son formulaciones didácticas, no citas textuales de Lacan.</p><a href="https://wwnorton.co.uk/books/9780393317756-the-seminar-of-jacques-lacan-60e41b1b-7115-41dd-97ab-23bfd29d53b2">Lacan, Seminar XI</a> · <a href="https://www.wiley.com/en-us/the-sinthome-the-seminar-of-jacques-lacan-book-xxiii-p-9781509510009">Lacan, Seminar XXIII</a> · <a href="https://github.com/Hromo-parra/nudo-borromeo">GitHub v2.6</a> · <a href="../vygotsky-lacan/" id="psyCross">Vygotsky × Lacan</a></div>
+      </div>
+    </div>
+
+    <div id="tourCard">
+      <h2 id="tourTitle">Modo estudiante</h2>
+      <div id="tourProgress" style="font-size:11px;color:var(--muted);margin-bottom:4px;"></div>
+      <p id="tourText">Vamos a recorrer el nudo paso a paso.</p>
+      <button id="tourNext">Siguiente</button>
+      <button id="tourClose" class="secondary">Cerrar</button>
+    </div>
+
+    <div id="status">✅ Nudo intacto: Real, Simbólico e Imaginario se sostienen</div>
+
+    <div id="help">
+      ✂️ Clic sobre una anilla para cortarla · 🎯 Activa deseo y sigue la estela del objeto a · 🖱 Arrastra para rotar · 🔍 Rueda para acercar
+    </div>
+  </div>
+
+  <script src="../../shared/i18n.js"></script>
+<script src="../../shared/psychoanalysis-language.js"></script>
+<script>
+window.psyStatic("#panel h1, #panelHeader small, #panel .legend button, #explanation, #panel .controls button, #desirePanel small, #guideToggle, #guidePanelHeader h2, #guidePanelHeader small, .guide-section-header span:first-child, .guide-section-body p, .guide-section-body .concept-note, #tourTitle, #tourText, #tourNext, #tourClose, #status, #help",["🌀 Borromean Knot 2.6", "Topology, Lacan and interactive exploration · NeuroPsicoLocos", "<span><b class=\"real\">🔴 Real</b> — what resists symbolization</span><span class=\"pill real-bg\">view</span>", "<span><b class=\"simbolico\">🔵 Symbolic</b> — language, law, structure</span><span class=\"pill simbolico-bg\">view</span>", "<span><b class=\"imaginario\">🟢 Imaginary</b> — image, ego, mirror</span><span class=\"pill imaginario-bg\">view</span>", "<span><b class=\"sinthome\">🟡 Sinthome</b> — possible fourth link</span><span class=\"pill sinthome-bg\">extra</span>", "<strong>Central idea:</strong><br>In a Borromean link no two rings are linked on their own. The structure depends on all three: removing one releases the other two.", "▶ Student mode", "🟡 Add Sinthome", "🎯 Activate desire", "◇ Show big Other", "∿ Activate Geist", "⟳ Reset structure", "📊 Dynamics of desire: search, lack and return. Object <em>a</em> causes movement; it does not conclude it.", "📖 <span>Guide</span>", "📖 Conceptual guide", "Lacan for beginners · Topology of the subject", "1 · The three registers: RSI", "Human experience is organized through three inseparable registers in this framework. None dominates the others: the subject is understood through their connection.", "<em>🔴 Real</em> — Not physical reality. It is what cannot be fully symbolized: what remains outside our explanations, including trauma, the body and jouissance. That is why a hole represents it here.", "<em>🔵 Symbolic</em> — Language, laws, culture, names and norms. Learning a language means learning more than words: it also involves ways of interpreting the world.", "<em>🟢 Imaginary</em> — The world of images: identity, recognition in the mirror and the idea of who I am. It is not false, but it is not the whole of reality.", "2 · Why topology?", "Geometry studies shapes; <strong>topology</strong> studies properties preserved under continuous deformation.", "For example, an idealized cup with a handle and a doughnut each have one hole. In this sense they are topologically <em>equivalent</em>.", "For Lacan, the unconscious was to be understood not as an organ, but as a <strong>structure</strong>. Topology was a mathematical language he used to describe it.", "3 · The Möbius strip", "A Möbius strip is formed by giving a strip of paper a half twist before joining its ends. Remarkably, it <strong>has one side</strong>, without separate inner and outer sides.", "Lacan uses it to illustrate that the subject likewise lacks an absolute boundary between inside and outside. Much of what we consider most intimate, our thoughts and desires, comes from language, culture and the Other.", "4 · The torus and desire", "A torus resembles a doughnut. What matters here is not its mass but <strong>the hole</strong>. The hole remains as the torus grows.", "Lacan proposes that desire operates around a lack rather than simply desiring an object. After obtaining what we wanted, new desires may emerge. In this theoretical account, desire is structured around a void that cannot be finally filled.", "5 · The Borromean knot", "It consists of three rings. <strong>Removing one releases the others</strong>; this is what the visualization depicts.", "The central idea is that we do not possess a knot: <em>we are the knot</em>, in this conceptual metaphor. We are not entirely closed or coherent beings, but structures that try to hold together.", "→ Click or tap a ring to see what happens.", "6 · The Sinthome", "What happens when the knot threatens to unravel? Lacan introduces a <strong>fourth element</strong>, the Sinthome (an older spelling of symptom).", "It is not simply a disorder but a <em>singular solution</em>: what each person invents to hold their structure together. Lacan explores Joyce's writing in this context. Music, art or everyday rituals are illustrative analogies.", "The Sinthome <strong>does not eliminate conflict</strong>; the idea is to make it possible to live with it.", "→ Activate the Sinthome in the left panel and cut a ring again.", "7 · Object <em>a</em>", "Object <em>a</em> is not a material object or a person. In Lacanian theory it is not the thing we desire, but <em>the cause of desire</em>.", "We believe we desire an object; we may desire what we imagine it contains. Once obtained, lack may remain and desire find another destination. This is how the theory depicts the continuity of desire.", "A metaphor: a planet orbiting a star without falling onto it. Desire is depicted as ongoing movement rather than a final acquisition.", "8 · Desire: chasing the impossible", "Activate <strong>Desire mode</strong>. A pink point appears: object <em>a</em>. The task seems simple: capture it.", "Yet approaching it produces displacement. Instead of a prize, object <em>a</em> acts as a <strong>cause</strong>: it organizes the orbit and keeps the search moving around lack.", "→ Press <em>🎯 Activate desire</em> and click near object <em>a</em>. You will see a trail of particles: not capture, but a trace of movement.", "9 · Bridges to neuroscience", "Lacan did not practice neuroscience, and neuroscience does not literally confirm psychoanalysis. This is a <strong>conceptual bridge</strong>, not anatomical equivalence or causal proof.", "<em>Connectivity.</em> Brain networks can be studied as graphs: nodes, connections, communities and dynamic trajectories. This offers a dialogue with structure without reducing the subject to one circuit.", "<em>Topology.</em> Tools such as persistent homology describe cavities, cycles and global shapes in complex data. A mathematical hole must not be confused with a lesion or literal brain location.", "<em>Desire and anticipation.</em> In affective neuroscience, dopaminergic systems are associated with anticipation, salience, prediction-based learning and seeking. These ideas resonate with desire as movement but do not establish equivalence to object <em>a</em>.", "Teaching caution: this visualization is a topological simplification. It helps explore structure, lack and movement; it does not represent real brain anatomy.", "10 · The big Other", "The <strong>big Other</strong> is not a particular person. It designates the locus from which language, law and signifiers appear to come to the subject: family, culture, institutions, names, prohibitions and permissions.", "Here it is a field outside the knot. It is not a fourth ring because it does not serve the same function as the Sinthome: it acts as a <em>symbolic locus</em>, not a supplementary link.", "→ Press <em>◇ Show big Other</em>. A blue field appears around the structure and vectors point toward the Symbolic register.", "11 · Geist: becoming and mediation", "<strong>Geist</strong> is used here in a broad Hegelian sense: spirit, historical process, mediation, negativity and transformation. It is not equivalent to the Lacanian big Other.", "While the big Other marks the locus of the signifier, Geist is represented as a dynamic current. It illustrates movement, conflict, return and transformation rather than setting a law.", "→ Press <em>∿ Activate Geist</em>. The amber current crosses the field without becoming a new ring.", "Conceptual caution: this layer is comparative and didactic, not an assertion that Lacan and Hegel are identical.", "✦ A Lacanian question", "Lacan's approach shifts the focus from the contents of the mind...", "...to how human experience is linked together.", "From this perspective the subject is not a collection of psychological organs; it is a structure in which language, image and what resists representation remain intertwined.", "Student mode", "Let's explore the knot step by step.", "Next", "Close", "✅ Knot intact: Real, Symbolic and Imaginary are connected", "✂️ Click a ring to cut it · 🎯 Activate desire and follow the trail of object a · 🖱 Drag to rotate · 🔍 Scroll to zoom"]);
+document.title=window.psyText('Nudo Borromeo Interactivo 2.6 - NeuroPsicoLocos','Borromean Knot Interactive 2.6 - NeuroPsicoLocos');
+document.getElementById('psyLimit').textContent=window.psyText('Beta docente · Representación conceptual, sin validez diagnóstica. Cambiar idioma reinicia.','Teaching beta · Conceptual representation, no diagnostic validity. Changing language resets.');
+document.getElementById('psyRefNote').textContent=window.psyText('Héctor Romo-Parra · recurso docente. La curva y los amarres son ilustraciones, no mediciones, ni demostraciones de equivalencia neurobiológica o de propiedades matemáticas de la malla. Las preguntas de la guía son formulaciones didácticas, no citas textuales de Lacan.','Héctor Romo-Parra · teaching resource. The curve and links are illustrations, not measurements, nor proofs of neurobiological equivalence or mesh topology. The guide questions are didactic paraphrases, not verbatim Lacan quotations.');
+document.getElementById('psyCross').href+='?lang='+window.psyLang;
+document.getElementById('virtualCuts').setAttribute('aria-label',window.psyText('Cortar registro','Cut register'));
+for(const [id,es,en] of [['collapse','Minimizar panel','Collapse panel'],['guideToggle','Guía de conceptos','Concept guide'],['guideClose','Cerrar','Close']])document.getElementById(id).title=window.psyText(es,en);
+document.getElementById('desireChart').setAttribute('aria-label',window.psyText('Gráfico dinámico del deseo','Dynamic desire chart'));
+
+</script>
+<script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/build/three.module.js",
+        "three/addons/": "./vendor/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+    const t = window.psyText;
+    const COLORS = {
+      real: 0xff6666,
+      simbolico: 0x66ccff,
+      imaginario: 0x66ff99,
+      sinthome: 0xffd84d
+    };
+
+    const TEXTS = {
+      real: `<strong><span class="real">🔴 Real</span></strong><br>
+        No es la realidad cotidiana. Para Lacan, el Real es aquello que <em>resiste ser capturado por el lenguaje</em>: trauma, cuerpo, goce, imposibilidad.
+        Siempre aparece como un límite — un resto no simbolizable. Por eso se representa mediante un <strong>agujero</strong>.`,
+      simbolico: `<strong><span class="simbolico">🔵 Simbólico</span></strong><br>
+        El orden del lenguaje, la ley, los significantes y las estructuras que organizan la experiencia.
+        No solo palabras: también leyes, cultura, nombres, normas. Cuando aprendemos un idioma
+        aprendemos una <strong>forma completa de interpretar el mundo</strong>.
+        Sin Simbólico, el mundo pierde marco y articulación.`,
+      imaginario: `<strong><span class="imaginario">🟢 Imaginario</span></strong><br>
+        El dominio de la imagen, el yo, el espejo, la identidad y las formas de reconocimiento.
+        Aquí aparece la idea de "quién soy" y cómo creemos que nos perciben los demás.
+        No es falso — pero tampoco constituye <strong>toda la realidad</strong>.
+        Vivimos constantemente identificándonos con imágenes de nosotros mismos.`,
+      sinthome: `<strong><span class="sinthome">🟡 Sinthome</span></strong><br>
+        Grafía antigua de "síntoma", pero con un significado distinto: no es un trastorno,
+        sino una <strong>solución singular</strong>. Lo que cada persona inventa para
+        mantener unida su estructura. Para James Joyce fue la escritura.
+        El Sinthome no elimina el conflicto: <em>permite vivir con él</em>.`,
+      desire: `<strong style="color:#ff8bd1">🎯 Deseo y objeto <em>a</em></strong><br>
+        El objeto <em>a</em> no es el objeto que se alcanza. Es la <strong>causa del deseo</strong>.
+        Por eso aparece como un centro brillante y móvil: orienta la búsqueda, pero no se deja capturar.
+        En el Modo deseo, cada intento de atraparlo produce una nueva distancia y deja una estela de desplazamiento.`,
+      other: `<strong style="color:#bfeeff">◇ Gran Otro</strong><br>
+        El Gran Otro no es una persona concreta. Es el <strong>lugar del lenguaje, la ley y los significantes</strong>
+        desde donde el sujeto recibe nombres, normas y coordenadas simbólicas. Aquí aparece como un campo exterior
+        que orienta el registro Simbólico sin convertirse en una cuarta anilla.`,
+      geist: `<strong style="color:#ffe0a8">∿ Geist</strong><br>
+        Geist se muestra como proceso: devenir, mediación, negatividad y transformación histórica.
+        No equivale al Gran Otro. Mientras el Otro organiza el lugar del significante, Geist señala un
+        <strong>movimiento dialéctico</strong> que atraviesa la experiencia sin fijarse como estructura cerrada.`
+    };
+
+    const TEXTS_EN = {
+      real: '<strong><span class="real">🔴 Real</span></strong><br>Not everyday reality: what resists complete symbolization, including the body, trauma and jouissance. It is represented here as a limit, a hole.',
+      simbolico: '<strong><span class="simbolico">🔵 Symbolic</span></strong><br>The order of language, law and signifiers that organizes experience, including names, culture and norms. Language also structures interpretation.',
+      imaginario: '<strong><span class="imaginario">🟢 Imaginary</span></strong><br>The domain of images, ego, mirror, identity and recognition. It is not false, but it does not constitute the whole of reality.',
+      sinthome: '<strong><span class="sinthome">🟡 Sinthome</span></strong><br>An old spelling of symptom, understood as a singular solution that holds a structure together. Lacan explored Joyce’s writing in this context.',
+      desire: '<strong style="color:#ff8bd1">🎯 Desire and object <em>a</em></strong><br>Object a is not what is attained; it is the cause of desire. Attempts to catch it displace it, leaving a trail.',
+      other: '<strong style="color:#bfeeff">◇ Big Other</strong><br>Not a concrete person but the locus of language, law and signifiers, represented here as a field outside the knot.',
+      geist: '<strong style="color:#ffe0a8">∿ Geist</strong><br>Becoming, mediation and historical transformation in a broad Hegelian sense. It is not equivalent to the big Other.'
+    };
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x050510);
+    scene.fog = new THREE.FogExp2(0x050510, 0.007);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(3.3, 2.25, 5.4);
+
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false }); } catch(error) { const msg=document.getElementById('psyError'); msg.style.display='block'; msg.textContent=t('WebGL no disponible: la visualización 3D requiere un navegador compatible.','WebGL unavailable: the 3D visualization requires a compatible browser.'); throw error; }
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    document.body.appendChild(renderer.domElement);
+
+    const labelRenderer = new CSS2DRenderer();
+    labelRenderer.setSize(window.innerWidth, window.innerHeight);
+    labelRenderer.domElement.style.position = 'absolute';
+    labelRenderer.domElement.style.top = '0';
+    labelRenderer.domElement.style.left = '0';
+    labelRenderer.domElement.style.pointerEvents = 'none';
+    document.body.appendChild(labelRenderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.055;
+    controls.enableZoom = true;
+    controls.enablePan = true;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.45;
+
+    scene.add(new THREE.AmbientLight(0x4b5278, 0.85));
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.1);
+    keyLight.position.set(3, 5, 4);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.PointLight(0x4d78ff, 1.2, 10);
+    rimLight.position.set(-3, 1, -3);
+    scene.add(rimLight);
+
+    const magentaLight = new THREE.PointLight(0xff3366, 0.55, 8);
+    magentaLight.position.set(2, -1, 3);
+    scene.add(magentaLight);
+
+    // Halo central
+    const haloGeo = new THREE.SphereGeometry(1.65, 48, 48);
+    const haloMat = new THREE.MeshBasicMaterial({
+      color: 0x3d4bff,
+      transparent: true,
+      opacity: 0.055,
+      side: THREE.BackSide
+    });
+    const halo = new THREE.Mesh(haloGeo, haloMat);
+    scene.add(halo);
+
+    // Partículas
+    const starGeometry = new THREE.BufferGeometry();
+    const starCount = 1100;
+    const starPositions = new Float32Array(starCount * 3);
+
+    for (let i = 0; i < starCount; i++) {
+      starPositions[i * 3] = (Math.random() - 0.5) * 210;
+      starPositions[i * 3 + 1] = (Math.random() - 0.5) * 110;
+      starPositions[i * 3 + 2] = (Math.random() - 0.5) * 100 - 45;
+    }
+
+    starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+
+    const starMaterial = new THREE.PointsMaterial({
+      color: 0xffffff,
+      size: 0.075,
+      transparent: true,
+      opacity: 0.62
+    });
+
+    const stars = new THREE.Points(starGeometry, starMaterial);
+    scene.add(stars);
+
+    function createRing(topic, pointsArray, tubeRadius = 0.055) {
+      const curve = new THREE.CatmullRomCurve3(pointsArray);
+      curve.curveType = 'centripetal';
+      curve.closed = true;
+
+      const geometry = new THREE.TubeGeometry(curve, 170, tubeRadius, 14, true);
+      const material = new THREE.MeshStandardMaterial({
+        color: COLORS[topic],
+        emissive: COLORS[topic],
+        emissiveIntensity: 0.22,
+        roughness: 0.22,
+        metalness: 0.72,
+        transparent: true,
+        opacity: 1
+      });
+
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.userData = {
+        topic,
+        active: true,
+        cutProgress: 0,
+        basePosition: new THREE.Vector3(0,0,0),
+        targetPosition: new THREE.Vector3(0,0,0),
+        baseRotation: new THREE.Euler(0,0,0),
+        targetRotation: new THREE.Euler(0,0,0)
+      };
+
+      return mesh;
+    }
+
+    function pointsForRing(kind) {
+      const points = [];
+      for (let i = 0; i <= 100; i++) {
+        const t = i / 100;
+        const angle = t * Math.PI * 2;
+        const r = 1.24;
+        let x, y, z;
+
+        if (kind === 'real') {
+          x = Math.cos(angle) * r;
+          z = Math.sin(angle) * r;
+          y = Math.sin(angle * 2) * 0.48 + 0.18;
+        }
+
+        if (kind === 'simbolico') {
+          x = Math.cos(angle + Math.PI / 3) * r;
+          z = Math.sin(angle + Math.PI / 3) * r;
+          y = Math.sin(angle * 2 + Math.PI) * 0.48 - 0.22;
+        }
+
+        if (kind === 'imaginario') {
+          x = Math.cos(angle - Math.PI / 3) * r;
+          z = Math.sin(angle - Math.PI / 3) * r;
+          y = Math.cos(angle * 2) * 0.48 + 0.04;
+        }
+
+        if (kind === 'sinthome') {
+          x = Math.cos(angle) * 1.0;
+          y = Math.sin(angle) * 1.0;
+          z = Math.sin(angle * 2) * 0.44;
+        }
+
+        points.push(new THREE.Vector3(x, y, z));
+      }
+      return points;
+    }
+
+    const ringRed = createRing('real', pointsForRing('real'));
+    const ringBlue = createRing('simbolico', pointsForRing('simbolico'));
+    const ringGreen = createRing('imaginario', pointsForRing('imaginario'));
+    const ringSinthome = createRing('sinthome', pointsForRing('sinthome'), 0.045);
+
+    ringSinthome.rotation.set(Math.PI / 2.2, 0.35, 0.1);
+    ringSinthome.visible = false;
+    ringSinthome.material.opacity = 0;
+
+    scene.add(ringRed, ringBlue, ringGreen, ringSinthome);
+
+    const rings = [ringRed, ringBlue, ringGreen, ringSinthome];
+
+    function makeLabel(text, color, position) {
+      const div = document.createElement('div');
+      div.className = 'label';
+      div.textContent = text;
+      div.style.borderLeft = `4px solid ${color}`;
+      const label = new CSS2DObject(div);
+      label.position.copy(position);
+      return label;
+    }
+
+    const labels = {
+      real: makeLabel('🔴 REAL', '#ff6666', new THREE.Vector3(1.7, 0.85, 0.25)),
+      simbolico: makeLabel(t("🔵 SIMBÓLICO","🔵 SYMBOLIC"), '#66ccff', new THREE.Vector3(-1.35, 1.05, 1.24)),
+      imaginario: makeLabel(t("🟢 IMAGINARIO","🟢 IMAGINARY"), '#66ff99', new THREE.Vector3(0.55, -1.22, 1.42)),
+      sinthome: makeLabel('🟡 SINTHOME', '#ffd84d', new THREE.Vector3(-1.4, -0.9, -0.9))
+    };
+
+    scene.add(labels.real, labels.simbolico, labels.imaginario);
+    labels.sinthome.visible = false;
+    scene.add(labels.sinthome);
+
+    // ── Gran Otro: campo simbólico exterior, no cuarta anilla ────
+    const otherGroup = new THREE.Group();
+    otherGroup.visible = false;
+    scene.add(otherGroup);
+
+    const otherField = new THREE.Mesh(
+      new THREE.SphereGeometry(2.35, 64, 64),
+      new THREE.MeshBasicMaterial({
+        color: 0x66ccff,
+        transparent: true,
+        opacity: 0.055,
+        side: THREE.BackSide,
+        depthWrite: false
+      })
+    );
+    otherGroup.add(otherField);
+
+    const otherRim = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(
+        Array.from({ length: 181 }, (_, i) => {
+          const a = (i / 180) * Math.PI * 2;
+          return new THREE.Vector3(Math.cos(a) * 2.15, Math.sin(a) * 0.32 + 0.55, Math.sin(a) * 2.15);
+        })
+      ),
+      new THREE.LineBasicMaterial({
+        color: 0x66ccff,
+        transparent: true,
+        opacity: 0.46
+      })
+    );
+    otherGroup.add(otherRim);
+
+    const signifierMat = new THREE.LineBasicMaterial({
+      color: 0xbfeeff,
+      transparent: true,
+      opacity: 0.34
+    });
+    const signifierVectors = [
+      [new THREE.Vector3(-1.95, 1.15, 1.55), new THREE.Vector3(-0.65, 0.36, 0.72)],
+      [new THREE.Vector3(1.85, 1.2, -1.42), new THREE.Vector3(0.52, 0.24, -0.58)],
+      [new THREE.Vector3(0.0, 2.05, 0.0), new THREE.Vector3(0.0, 0.64, 0.0)]
+    ].map(points => {
+      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), signifierMat);
+      otherGroup.add(line);
+      return line;
+    });
+
+    const otherLabelDiv = document.createElement('div');
+    otherLabelDiv.className = 'other-label';
+    otherLabelDiv.textContent = t("◇ Gran Otro","◇ Big Other");
+    const otherLabel = new CSS2DObject(otherLabelDiv);
+    otherLabel.position.set(0, 1.95, 0);
+    otherGroup.add(otherLabel);
+
+    // ── Geist: corriente de mediación y transformación ───────────
+    const geistGroup = new THREE.Group();
+    geistGroup.visible = false;
+    scene.add(geistGroup);
+
+    const geistPoints = [];
+    for (let i = 0; i <= 220; i++) {
+      const t = (i / 220) * Math.PI * 2.65;
+      geistPoints.push(new THREE.Vector3(
+        Math.cos(t) * (1.45 + Math.sin(t * 0.7) * 0.18),
+        Math.sin(t * 0.82) * 0.68,
+        Math.sin(t) * 1.45
+      ));
+    }
+    const geistCurve = new THREE.CatmullRomCurve3(geistPoints);
+    const geistLine = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(geistCurve.getPoints(260)),
+      new THREE.LineBasicMaterial({
+        color: 0xffb84d,
+        transparent: true,
+        opacity: 0.55
+      })
+    );
+    geistGroup.add(geistLine);
+
+    const geistParticleCount = 90;
+    const geistParticlePositions = new Float32Array(geistParticleCount * 3);
+    for (let i = 0; i < geistParticleCount; i++) {
+      const p = geistCurve.getPoint(i / geistParticleCount);
+      geistParticlePositions[i * 3] = p.x;
+      geistParticlePositions[i * 3 + 1] = p.y;
+      geistParticlePositions[i * 3 + 2] = p.z;
+    }
+    const geistParticleGeo = new THREE.BufferGeometry();
+    geistParticleGeo.setAttribute('position', new THREE.BufferAttribute(geistParticlePositions, 3));
+    const geistParticles = new THREE.Points(
+      geistParticleGeo,
+      new THREE.PointsMaterial({
+        color: 0xffe0a8,
+        size: 0.034,
+        transparent: true,
+        opacity: 0.62,
+        depthWrite: false
+      })
+    );
+    geistGroup.add(geistParticles);
+
+    const geistLabelDiv = document.createElement('div');
+    geistLabelDiv.className = 'geist-label';
+    geistLabelDiv.textContent = '∿ Geist';
+    const geistLabel = new CSS2DObject(geistLabelDiv);
+    geistLabel.position.set(1.45, -0.85, -0.85);
+    geistGroup.add(geistLabel);
+
+    // ── Objeto a + órbita del deseo ──────────────────────────────
+    const desireGroup = new THREE.Group();
+    scene.add(desireGroup);
+
+    const objectAGeo = new THREE.SphereGeometry(0.09, 32, 32);
+    const objectAMat = new THREE.MeshStandardMaterial({
+      color: 0xff1493,
+      emissive: 0xff1493,
+      emissiveIntensity: 1.15,
+      roughness: 0.18,
+      metalness: 0.45,
+      transparent: true,
+      opacity: 0.86
+    });
+    const objectA = new THREE.Mesh(objectAGeo, objectAMat);
+    objectA.userData = { topic: 'desire', isObjectA: true };
+    desireGroup.add(objectA);
+
+    const objectAHalo = new THREE.Mesh(
+      new THREE.SphereGeometry(0.22, 32, 32),
+      new THREE.MeshBasicMaterial({
+        color: 0xff1493,
+        transparent: true,
+        opacity: 0.13,
+        side: THREE.BackSide
+      })
+    );
+    objectA.add(objectAHalo);
+
+    const orbitPoints = [];
+    for (let i = 0; i <= 140; i++) {
+      const t = (i / 140) * Math.PI * 2;
+      orbitPoints.push(new THREE.Vector3(
+        Math.cos(t) * 0.47,
+        Math.sin(t * 0.55) * 0.24,
+        Math.sin(t) * 0.47
+      ));
+    }
+    const orbitCurve = new THREE.CatmullRomCurve3(orbitPoints);
+    orbitCurve.closed = true;
+    const orbitGeo = new THREE.BufferGeometry().setFromPoints(orbitCurve.getPoints(220));
+    const orbitMat = new THREE.LineBasicMaterial({
+      color: 0xff1493,
+      transparent: true,
+      opacity: 0.46
+    });
+    const orbitLine = new THREE.Line(orbitGeo, orbitMat);
+    desireGroup.add(orbitLine);
+
+    const desireTrailLength = 80;
+    const desireTrailPositions = new Float32Array(desireTrailLength * 3);
+    const desireTrailGeo = new THREE.BufferGeometry();
+    desireTrailGeo.setAttribute('position', new THREE.BufferAttribute(desireTrailPositions, 3));
+    const desireTrailMat = new THREE.LineBasicMaterial({
+      color: 0xff8bd1,
+      transparent: true,
+      opacity: 0.58
+    });
+    const desireTrailLine = new THREE.Line(desireTrailGeo, desireTrailMat);
+    desireGroup.add(desireTrailLine);
+
+    const desireTrailDotMat = new THREE.PointsMaterial({
+      color: 0xffc1e6,
+      size: 0.026,
+      transparent: true,
+      opacity: 0.48,
+      depthWrite: false
+    });
+    const desireTrailDots = new THREE.Points(desireTrailGeo, desireTrailDotMat);
+    desireGroup.add(desireTrailDots);
+
+    const desireTrail = Array.from({ length: desireTrailLength }, () => new THREE.Vector3(0, 0, 0));
+
+    const objectALabelDiv = document.createElement('div');
+    objectALabelDiv.className = 'object-a-label';
+    objectALabelDiv.innerHTML = t("objeto <em>a</em>","object <em>a</em>");
+    const objectALabel = new CSS2DObject(objectALabelDiv);
+    objectALabel.position.set(0.15, 0.18, 0.02);
+    objectA.add(objectALabel);
+
+    let desireMode = false;
+    let desireTime = 0;
+    let desireParticles = [];
+    let cutWaves = [];
+    let desireEnergy = 0.35;
+    const desireHome = new THREE.Vector3(0, 0, 0);
+    const desireTarget = new THREE.Vector3(0, 0, 0);
+    desireGroup.visible = true;
+
+    const statusDiv = document.getElementById('status');
+    const explanationDiv = document.getElementById('explanation');
+    const sinthomeBtn = document.getElementById('sinthomeBtn');
+    const desireBtn = document.getElementById('desireBtn');
+    const otherBtn = document.getElementById('otherBtn');
+    const geistBtn = document.getElementById('geistBtn');
+    const desireCanvas = document.getElementById('desireChart');
+    const desireCtx = desireCanvas.getContext('2d');
+
+    let sinthomeMode = false;
+    let otherMode = false;
+    let geistMode = false;
+    let brokenTopic = null;
+    let studentMode = false;
+    let tourStep = 0;
+
+    const raycaster = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
+
+    function setExplanation(topic) {
+      explanationDiv.innerHTML = (window.psyLang === "en" ? TEXTS_EN : TEXTS)[topic];
+      focusTopic(topic);
+    }
+
+    function focusTopic(topic) {
+      const ring = rings.find(r => r.userData.topic === topic);
+      if (!ring || !ring.visible) return;
+      ring.material.emissiveIntensity = 0.75;
+      setTimeout(() => {
+        if (ring.material) ring.material.emissiveIntensity = topic === 'sinthome' ? 0.32 : 0.22;
+      }, 750);
+    }
+
+    function resetTransforms() {
+      ringRed.position.set(0,0,0);
+      ringBlue.position.set(0,0,0);
+      ringGreen.position.set(0,0,0);
+      ringRed.rotation.set(0,0,0);
+      ringBlue.rotation.set(0,0,0);
+      ringGreen.rotation.set(0,0,0);
+
+      ringSinthome.position.set(0,0,0);
+      ringSinthome.rotation.set(Math.PI / 2.2, 0.35, 0.1);
+    }
+
+    function restoreAll() {
+      brokenTopic = null;
+
+      rings.forEach(r => {
+        r.userData.active = true;
+        r.userData.cutProgress = 0;
+        r.material.opacity = r.userData.topic === 'sinthome' && !sinthomeMode ? 0 : 1;
+        r.visible = r.userData.topic !== 'sinthome' || sinthomeMode;
+        r.scale.set(1,1,1);
+      });
+
+      labels.real.visible = true;
+      labels.simbolico.visible = true;
+      labels.imaginario.visible = true;
+      labels.sinthome.visible = sinthomeMode;
+
+      resetTransforms();
+      objectA.position.set(0,0,0);
+      desireTarget.set(0,0,0);
+      desireTrail.forEach(point => point.set(0, 0, 0));
+      cutWaves.forEach(wave => {
+        scene.remove(wave);
+        wave.geometry.dispose();
+        wave.material.dispose();
+      });
+      cutWaves = [];
+      scene.background = new THREE.Color(0x050510);
+      updateStatus();
+    }
+
+    function updateStatus() {
+      if (!brokenTopic) {
+        statusDiv.innerHTML = sinthomeMode
+          ? t("✅ RSI + Sinthome: estructura estabilizada con cuarto amarre","✅ RSI + Sinthome: structure illustrated with a fourth link")
+          : t("✅ Nudo intacto: Real, Simbólico e Imaginario se sostienen","✅ Knot intact: Real, Symbolic and Imaginary are connected");
+        statusDiv.style.color = '#ffcc00';
+        return;
+      }
+
+      const names = {
+        real: 'REAL',
+        simbolico: t("SIMBÓLICO","SYMBOLIC"),
+        imaginario: t("IMAGINARIO","IMAGINARY"),
+        sinthome: 'SINTHOME'
+      };
+
+      const color = {
+        real: '#ff8888',
+        simbolico: '#88ccff',
+        imaginario: '#88ffaa',
+        sinthome: '#ffe98b'
+      };
+
+      if (sinthomeMode && brokenTopic !== 'sinthome') {
+        statusDiv.innerHTML = t(`✂️ ${names[brokenTopic]} cortado → el Sinthome conserva un amarre posible`, `✂️ ${names[brokenTopic]} cut → the Sinthome illustrates a possible link`);
+      } else if (brokenTopic === 'sinthome') {
+        statusDiv.innerHTML = t("✂️ Sinthome retirado → vuelve la fragilidad del RSI clásico","✂️ Sinthome removed → classic RSI returns to a fragile arrangement");
+      } else {
+        statusDiv.innerHTML = t(`❌ ${names[brokenTopic]} cortado → las otras anillas se separan`, `❌ ${names[brokenTopic]} cut → the other rings separate`);
+      }
+
+      statusDiv.style.color = color[brokenTopic];
+    }
+
+    function cutRing(topic) {
+      if (brokenTopic) return;
+
+      const ring = rings.find(r => r.userData.topic === topic);
+      if (!ring || !ring.visible || !ring.userData.active) return;
+
+      brokenTopic = topic;
+      ring.userData.active = false;
+      ring.userData.cutProgress = 0.001;
+
+      const nameMap = {
+        real: 'Real',
+        simbolico: t("Simbólico","Symbolic"),
+        imaginario: t("Imaginario","Imaginary"),
+        sinthome: 'Sinthome'
+      };
+
+      explanationDiv.innerHTML = t(`<strong>✂️ Corte del registro ${nameMap[topic]}</strong><br>
+        Observa cómo cambia la estructura. En el RSI clásico, una anilla retirada deshace el soporte.
+        Con Sinthome activado, aparece una forma suplementaria de estabilización.`,`<strong>✂️ Cut of the ${nameMap[topic]} register</strong><br>Observe how the structure changes. In classic RSI, removing a ring releases the link. With the Sinthome activated, a supplementary form of stabilization is illustrated.`);
+
+      if (topic === 'real') labels.real.visible = false;
+      if (topic === 'simbolico') labels.simbolico.visible = false;
+      if (topic === 'imaginario') labels.imaginario.visible = false;
+      if (topic === 'sinthome') labels.sinthome.visible = false;
+
+      if (sinthomeMode && topic !== 'sinthome') {
+        ringSinthome.material.emissiveIntensity = 0.9;
+        ringSinthome.scale.set(1.08,1.08,1.08);
+
+        if (topic === 'real') {
+          ringBlue.position.set(0.16, 0.08, 0.08);
+          ringGreen.position.set(-0.12, -0.05, 0.10);
+        } else if (topic === 'simbolico') {
+          ringRed.position.set(0.12, -0.05, 0.10);
+          ringGreen.position.set(-0.14, 0.08, 0.08);
+        } else if (topic === 'imaginario') {
+          ringRed.position.set(-0.12, 0.09, 0.08);
+          ringBlue.position.set(0.14, -0.04, 0.10);
+        }
+      } else {
+        if (topic !== 'real') {
+          ringRed.position.set(-0.55, 0.32, 0.45);
+          ringRed.rotation.z += 0.45;
+        }
+        if (topic !== 'simbolico') {
+          ringBlue.position.set(0.62, -0.18, 0.38);
+          ringBlue.rotation.x += 0.55;
+        }
+        if (topic !== 'imaginario') {
+          ringGreen.position.set(-0.25, -0.42, 0.56);
+          ringGreen.rotation.y += 0.55;
+        }
+        if (topic !== 'sinthome' && ringSinthome.visible) {
+          ringSinthome.position.set(0.18, 0.18, -0.1);
+        }
+      }
+
+      updateStatus();
+      spawnCutWave(topic);
+    }
+
+    function updateDesireTrail() {
+      const currentPoint = objectA.localToWorld(new THREE.Vector3(0, 0, 0));
+      desireGroup.worldToLocal(currentPoint);
+      desireTrail.unshift(currentPoint);
+      desireTrail.pop();
+
+      desireTrail.forEach((point, index) => {
+        const offset = index * 3;
+        desireTrailPositions[offset] = point.x;
+        desireTrailPositions[offset + 1] = point.y;
+        desireTrailPositions[offset + 2] = point.z;
+      });
+
+      desireTrailGeo.attributes.position.needsUpdate = true;
+      desireTrailMat.opacity = desireMode ? 0.7 : 0.28;
+      desireTrailDotMat.opacity = desireMode ? 0.54 : 0.18;
+      desireTrailDotMat.size = desireMode ? 0.03 : 0.018;
+    }
+
+    function spawnCutWave(topic) {
+      const color = COLORS[topic] || 0xffffff;
+      const wave = new THREE.Mesh(
+        new THREE.RingGeometry(0.18, 0.205, 64),
+        new THREE.MeshBasicMaterial({
+          color,
+          transparent: true,
+          opacity: 0.58,
+          side: THREE.DoubleSide
+        })
+      );
+      wave.userData.life = 1;
+      wave.userData.topic = topic;
+      wave.rotation.set(camera.rotation.x, camera.rotation.y, camera.rotation.z);
+
+      const ring = rings.find(r => r.userData.topic === topic);
+      if (ring) wave.position.copy(ring.position);
+
+      scene.add(wave);
+      cutWaves.push(wave);
+
+      scene.background = new THREE.Color(color).lerp(new THREE.Color(0x050510), 0.74);
+      setTimeout(() => {
+        scene.background = new THREE.Color(0x050510);
+      }, 260);
+    }
+
+    function burstDesireParticles(amount = 18) {
+      for (let i = 0; i < amount; i++) {
+        const particle = new THREE.Mesh(
+          new THREE.SphereGeometry(0.014 + Math.random() * 0.012, 8, 8),
+          new THREE.MeshBasicMaterial({
+            color: 0xff1493,
+            transparent: true,
+            opacity: 0.62
+          })
+        );
+        particle.position.copy(objectA.position);
+        particle.velocity = new THREE.Vector3(
+          (Math.random() - 0.5) * 0.035,
+          (Math.random() - 0.5) * 0.035,
+          (Math.random() - 0.5) * 0.035
+        );
+        particle.life = 1;
+        desireGroup.add(particle);
+        desireParticles.push(particle);
+      }
+    }
+
+    function toggleDesireMode() {
+      desireMode = !desireMode;
+      desireBtn.classList.toggle('active', desireMode);
+      desireBtn.textContent = desireMode ? t("🎯 Deseo activado","🎯 Desire active") : t("🎯 Activar deseo","🎯 Activate desire");
+      controls.autoRotate = !desireMode && !studentMode;
+
+      if (desireMode) {
+        setExplanation('desire');
+        statusDiv.innerHTML = t("🎯 Modo deseo: intenta capturar el objeto a; se desplazará como causa, no como premio","🎯 Desire mode: try to catch object a; it moves as a cause, not a prize");
+        statusDiv.style.color = '#ff8bd1';
+        burstDesireParticles(24);
+      } else {
+        updateStatus();
+      }
+    }
+
+    function toggleOtherMode() {
+      otherMode = !otherMode;
+      otherGroup.visible = otherMode;
+      otherBtn.classList.toggle('active', otherMode);
+      otherBtn.textContent = otherMode ? t("◇ Gran Otro visible","◇ Big Other visible") : t("◇ Mostrar Gran Otro","◇ Show big Other");
+
+      if (otherMode) {
+        setExplanation('other');
+        labels.simbolico.element.style.boxShadow = '0 0 18px rgba(102,204,255,0.45)';
+        statusDiv.innerHTML = t("◇ Gran Otro: campo simbólico exterior, lugar de la ley y los significantes","◇ Big Other: outer symbolic field, locus of law and signifiers");
+        statusDiv.style.color = '#bfeeff';
+      } else {
+        labels.simbolico.element.style.boxShadow = '';
+        updateStatus();
+      }
+    }
+
+    function toggleGeistMode() {
+      geistMode = !geistMode;
+      geistGroup.visible = geistMode;
+      geistBtn.classList.toggle('active', geistMode);
+      geistBtn.textContent = geistMode ? t("∿ Geist activo","∿ Geist active") : t("∿ Activar Geist","∿ Activate Geist");
+
+      if (geistMode) {
+        setExplanation('geist');
+        statusDiv.innerHTML = t("∿ Geist: proceso, mediación y transformación sin añadirse como anilla","∿ Geist: process, mediation and transformation without a new ring");
+        statusDiv.style.color = '#ffe0a8';
+      } else {
+        updateStatus();
+      }
+    }
+
+    function drawDesireChart() {
+      if (!desireCtx) return;
+      const w = desireCanvas.width;
+      const h = desireCanvas.height;
+
+      desireCtx.clearRect(0, 0, w, h);
+      desireCtx.fillStyle = 'rgba(8, 10, 24, 0.70)';
+      desireCtx.fillRect(0, 0, w, h);
+
+      desireCtx.strokeStyle = 'rgba(255,255,255,0.08)';
+      desireCtx.lineWidth = 1;
+      for (let i = 1; i < 4; i++) {
+        const y = (h / 4) * i;
+        desireCtx.beginPath();
+        desireCtx.moveTo(0, y);
+        desireCtx.lineTo(w, y);
+        desireCtx.stroke();
+      }
+
+      desireCtx.strokeStyle = desireMode ? '#ff1493' : 'rgba(255,20,147,0.55)';
+      desireCtx.lineWidth = 2.2;
+      desireCtx.beginPath();
+      for (let x = 0; x < w; x++) {
+        const t = (x + desireTime) / 34;
+        const amp = 18 + desireEnergy * 46;
+        const y = h / 2 + Math.sin(t) * amp + Math.cos(t * 2.25) * (amp * 0.42);
+        if (x === 0) desireCtx.moveTo(x, y);
+        else desireCtx.lineTo(x, y);
+      }
+      desireCtx.stroke();
+
+      // Centro vacío: la falta que organiza la curva
+      desireCtx.beginPath();
+      desireCtx.arc(w / 2, h / 2, 13, 0, Math.PI * 2);
+      desireCtx.strokeStyle = '#ff1493';
+      desireCtx.lineWidth = 2;
+      desireCtx.stroke();
+      desireCtx.beginPath();
+      desireCtx.arc(w / 2, h / 2, 5, 0, Math.PI * 2);
+      desireCtx.fillStyle = 'rgba(255,20,147,0.28)';
+      desireCtx.fill();
+
+      desireCtx.fillStyle = 'rgba(242,245,255,0.72)';
+      desireCtx.font = '11px system-ui, sans-serif';
+      desireCtx.fillText(t("búsqueda","search"), 10, 18);
+      desireCtx.fillText(t("falta","lack"), w / 2 - 12, h / 2 + 31);
+      desireCtx.fillText(t("retorno","return"), w - 52, h - 12);
+
+      desireTime += desireMode ? 2.2 : 0.65;
+      desireEnergy += ((desireMode ? 0.9 : 0.35) - desireEnergy) * 0.035;
+    }
+
+    function onClickCanvas(event) {
+      const target = event.target;
+      if (target.closest && target.closest('#ui')) return;
+
+      const rect = renderer.domElement.getBoundingClientRect();
+      mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(mouse, camera);
+
+      if (desireMode) {
+        const desireHits = raycaster.intersectObject(objectA, true);
+        const nearMouse = new THREE.Vector3(mouse.x * 0.18, mouse.y * 0.14, 0);
+        if (desireHits.length > 0) {
+          // Lo imposible de capturar: el objeto a se desplaza en lugar de entregarse.
+          desireTarget.set(
+            (Math.random() - 0.5) * 0.72 - nearMouse.x,
+            (Math.random() - 0.5) * 0.42 - nearMouse.y,
+            (Math.random() - 0.5) * 0.72
+          );
+          desireEnergy = 1;
+          burstDesireParticles(32);
+          statusDiv.innerHTML = t("✨ Casi… pero no: el objeto a se desplaza y deja una traza de deseo","✨ Almost… object a moves away and leaves a trace of desire");
+          statusDiv.style.color = '#ff8bd1';
+          return;
+        }
+      }
+
+      const candidates = rings.filter(r => r.visible && r.userData.active);
+      const intersects = raycaster.intersectObjects(candidates);
+
+      if (intersects.length > 0) {
+        cutRing(intersects[0].object.userData.topic);
+      }
+    }
+
+    window.addEventListener('click', onClickCanvas, false);
+
+    document.querySelectorAll('.legend button').forEach(btn => {
+      btn.addEventListener('click', () => setExplanation(btn.dataset.topic));
+    });
+
+    document.getElementById('fullReset').addEventListener('click', restoreAll);
+    document.querySelectorAll('[data-cut]').forEach(btn => btn.addEventListener('click', () => cutRing(btn.dataset.cut)));
+
+    document.getElementById('collapse').addEventListener('click', () => {
+      const panel = document.getElementById('panel');
+      panel.classList.toggle('collapsed');
+      document.getElementById('collapse').textContent = panel.classList.contains('collapsed') ? '+' : '−';
+    });
+
+    sinthomeBtn.addEventListener('click', () => {
+      sinthomeMode = !sinthomeMode;
+      sinthomeBtn.classList.toggle('active', sinthomeMode);
+      sinthomeBtn.textContent = sinthomeMode ? t("🟡 Quitar Sinthome","🟡 Remove Sinthome") : t("🟡 Añadir Sinthome","🟡 Add Sinthome");
+
+      ringSinthome.visible = sinthomeMode;
+      labels.sinthome.visible = sinthomeMode;
+
+      if (sinthomeMode) {
+        ringSinthome.material.opacity = 1;
+        setExplanation('sinthome');
+      } else {
+        ringSinthome.material.opacity = 0;
+        ringSinthome.visible = false;
+        labels.sinthome.visible = false;
+      }
+
+      restoreAll();
+    });
+
+    desireBtn.addEventListener('click', toggleDesireMode);
+    otherBtn.addEventListener('click', toggleOtherMode);
+    geistBtn.addEventListener('click', toggleGeistMode);
+
+    const tourCard = document.getElementById('tourCard');
+    const tourTitle = document.getElementById('tourTitle');
+    const tourText = document.getElementById('tourText');
+    const tourNext = document.getElementById('tourNext');
+    const tourClose = document.getElementById('tourClose');
+
+    const tour = [
+      {
+        title: '1/7 — El nudo completo',
+        text: 'Este modelo representa el nudo borromeo de Lacan: Real, Simbólico e Imaginario no se sostienen de forma aislada, sino por la estructura completa. No "tenemos" un nudo — somos ese nudo.',
+        camera: [3.3, 2.25, 5.4],
+        topic: null
+      },
+      {
+        title: '2/7 — Registro Imaginario',
+        text: 'El Imaginario es el mundo de las imágenes: la identidad, el reconocimiento frente al espejo y la idea de "quién soy". No es falso, pero tampoco constituye toda la realidad.',
+        camera: [1.6, -1.5, 3.2],
+        topic: 'imaginario'
+      },
+      {
+        title: '3/7 — Registro Simbólico',
+        text: 'El Simbólico introduce lenguaje, ley y significantes. No solo palabras: también cultura, nombres, normas. Cuando aprendemos un idioma aprendemos una forma completa de interpretar el mundo.',
+        camera: [-2.0, 1.7, 3.2],
+        topic: 'simbolico'
+      },
+      {
+        title: '4/7 — Registro Real',
+        text: 'El Real no es la realidad cotidiana: es aquello que no puede simbolizarse completamente. Trauma, cuerpo, goce — siempre queda fuera de nuestras explicaciones. Por eso se representa como un agujero.',
+        camera: [2.3, 1.2, 3.2],
+        topic: 'real'
+      },
+      {
+        title: '5/7 — Corta una anilla',
+        text: 'Haz clic sobre cualquier anilla del nudo. En el RSI clásico, al cortar una, la estructura entera se deshace: eso muestra que ningún registro sostiene solo a los otros.',
+        camera: [3.3, 2.25, 5.4],
+        topic: null
+      },
+      {
+        title: '6/7 — El Sinthome',
+        text: 'Primero pulsa "Reiniciar estructura". Luego activa el Sinthome en el panel izquierdo. Es el cuarto amarre de Lacan: una solución singular que cada persona inventa para mantener unida su estructura.',
+        camera: [3.3, 2.25, 5.4],
+        topic: 'sinthome'
+      },
+      {
+        title: '7/7 — El objeto a y el deseo',
+        text: 'El objeto a no es lo que deseamos: es la causa del deseo. Como un planeta que orbita una estrella sin caer sobre ella, el deseo nunca termina porque gira alrededor de una falta. Consulta la Guía conceptual para profundizar.',
+        camera: [3.3, 2.25, 5.4],
+        topic: null
+      }
+    ];
+
+    const tourEN = [{"title": "1/7 — The complete knot", "text": "This model illustrates Lacan's Borromean knot: the three registers rely on the whole structure, rather than on each one separately."}, {"title": "2/7 — Imaginary register", "text": "The Imaginary concerns images, identity, mirror recognition and the idea of who I am. It is not false, but it is not the whole of reality."}, {"title": "3/7 — Symbolic register", "text": "The Symbolic introduces language, law and signifiers. It includes culture, names and norms; language brings ways of interpreting the world."}, {"title": "4/7 — Real register", "text": "The Real is not everyday reality. It is what resists complete symbolization: trauma, the body, jouissance. A hole illustrates that limit."}, {"title": "5/7 — Cut a ring", "text": "Click or tap any ring. In the classic RSI demonstration, removing a ring releases the structure."}, {"title": "6/7 — The Sinthome", "text": "First press Reset structure. Then activate the Sinthome: Lacan's proposed fourth link, a singular way of holding the structure together."}, {"title": "7/7 — Object a and desire", "text": "Object a is not the thing desired but the cause of desire, imagined here as movement around a lack. Explore the conceptual guide."}];
+    function showTourStep() {
+      const step = tour[tourStep];
+      tourTitle.textContent = window.psyLang === "en" ? tourEN[tourStep].title : step.title;
+      tourText.textContent = window.psyLang === "en" ? tourEN[tourStep].text : step.text;
+
+      const [x, y, z] = step.camera;
+      camera.position.set(x, y, z);
+      camera.lookAt(0,0,0);
+      controls.target.set(0,0,0);
+      controls.update();
+
+      if (step.topic) setExplanation(step.topic);
+
+      tourNext.textContent = tourStep === tour.length - 1 ? t("Terminar","Finish") : t("Siguiente","Next");
+    }
+
+    function startTour() {
+      restoreAll();
+      studentMode = true;
+      tourStep = 0;
+      tourCard.style.display = 'block';
+      controls.autoRotate = false;
+      showTourStep();
+    }
+
+    document.getElementById('studentBtn').addEventListener('click', startTour);
+
+    tourNext.addEventListener('click', () => {
+      if (tourStep < tour.length - 1) {
+        tourStep++;
+        showTourStep();
+      } else {
+        tourCard.style.display = 'none';
+        studentMode = false;
+        controls.autoRotate = true;
+      }
+    });
+
+    tourClose.addEventListener('click', () => {
+      tourCard.style.display = 'none';
+      studentMode = false;
+      controls.autoRotate = true;
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      stars.rotation.y += 0.00035;
+      stars.rotation.x += 0.00022;
+      halo.rotation.y += 0.001;
+
+      rings.forEach(r => {
+        if (r.userData.cutProgress > 0 && r.userData.cutProgress < 1) {
+          r.userData.cutProgress += 0.035;
+          const p = r.userData.cutProgress;
+          r.material.opacity = Math.max(0, 1 - p);
+          r.scale.setScalar(1 + p * 0.18);
+          r.rotation.z += 0.025;
+          if (p >= 1) {
+            r.visible = false;
+            r.material.opacity = 0;
+          }
+        }
+      });
+
+      if (sinthomeMode && !brokenTopic) {
+        ringSinthome.rotation.z += 0.002;
+      }
+
+      if (sinthomeMode && brokenTopic && brokenTopic !== 'sinthome') {
+        ringSinthome.rotation.z += 0.004;
+        ringSinthome.material.emissiveIntensity = 0.55 + Math.sin(Date.now() * 0.006) * 0.18;
+      }
+
+      cutWaves = cutWaves.filter(wave => {
+        wave.userData.life -= 0.025;
+        wave.scale.multiplyScalar(1.045);
+        wave.material.opacity = Math.max(0, wave.userData.life * 0.58);
+        wave.lookAt(camera.position);
+
+        if (wave.userData.life <= 0) {
+          scene.remove(wave);
+          wave.geometry.dispose();
+          wave.material.dispose();
+          return false;
+        }
+        return true;
+      });
+
+      // Animación del deseo: órbita, evasión y restos de partículas
+      desireGroup.rotation.y += desireMode ? 0.006 : 0.002;
+      orbitLine.rotation.x += desireMode ? 0.004 : 0.0015;
+      objectA.material.emissiveIntensity = 0.95 + Math.sin(Date.now() * 0.007) * 0.35;
+      objectAHalo.material.opacity = 0.10 + Math.sin(Date.now() * 0.006) * 0.045;
+
+      if (desireMode) {
+        const t = Date.now() * 0.001;
+        const breathing = new THREE.Vector3(
+          Math.sin(t * 1.7) * 0.018,
+          Math.cos(t * 1.3) * 0.012,
+          Math.sin(t * 1.1) * 0.018
+        );
+        objectA.position.lerp(desireTarget.clone().add(breathing), 0.055);
+        desireTarget.lerp(desireHome, 0.006);
+        if (Math.random() < 0.16) burstDesireParticles(1);
+      } else {
+        objectA.position.lerp(desireHome, 0.035);
+      }
+
+      updateDesireTrail();
+
+      desireParticles = desireParticles.filter(p => {
+        p.position.add(p.velocity);
+        p.velocity.multiplyScalar(0.985);
+        p.life -= 0.018;
+        p.material.opacity = Math.max(0, p.life * 0.62);
+        p.scale.multiplyScalar(0.992);
+        if (p.life <= 0) {
+          desireGroup.remove(p);
+          p.geometry.dispose();
+          p.material.dispose();
+          return false;
+        }
+        return true;
+      });
+
+      if (otherMode) {
+        otherField.material.opacity = 0.05 + Math.sin(Date.now() * 0.0028) * 0.018;
+        otherRim.rotation.y += 0.0022;
+        otherRim.rotation.z = Math.sin(Date.now() * 0.0016) * 0.08;
+        signifierVectors.forEach((line, index) => {
+          line.material.opacity = 0.24 + Math.sin(Date.now() * 0.003 + index) * 0.12;
+        });
+      }
+
+      if (geistMode) {
+        const now = Date.now() * 0.001;
+        geistGroup.rotation.y += 0.0038;
+        geistLine.rotation.z = Math.sin(now * 0.55) * 0.12;
+        geistLine.material.opacity = 0.46 + Math.sin(now * 1.6) * 0.12;
+        for (let i = 0; i < geistParticleCount; i++) {
+          const p = geistCurve.getPoint((i / geistParticleCount + now * 0.055) % 1);
+          const offset = i * 3;
+          geistParticlePositions[offset] = p.x;
+          geistParticlePositions[offset + 1] = p.y;
+          geistParticlePositions[offset + 2] = p.z;
+        }
+        geistParticleGeo.attributes.position.needsUpdate = true;
+        geistParticles.material.opacity = 0.50 + Math.sin(now * 1.9) * 0.14;
+      }
+
+      drawDesireChart();
+
+      controls.update();
+      renderer.render(scene, camera);
+      labelRenderer.render(scene, camera);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      labelRenderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+
+    // ── Guía conceptual ──────────────────────────────────────────
+    const guideToggle = document.getElementById('guideToggle');
+    const guidePanel = document.getElementById('guidePanel');
+    const guideClose = document.getElementById('guideClose');
+
+    guideToggle.addEventListener('click', () => {
+      guidePanel.classList.add('open');
+      guideToggle.style.display = 'none';
+    });
+
+    guideClose.addEventListener('click', () => {
+      guidePanel.classList.remove('open');
+      guideToggle.style.display = 'flex';
+    });
+
+    document.querySelectorAll('.guide-section-header').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const section = btn.closest('.guide-section');
+        const wasOpen = section.classList.contains('open');
+        // Close all
+        document.querySelectorAll('.guide-section').forEach(s => s.classList.remove('open'));
+        // Toggle this one
+        if (!wasOpen) section.classList.add('open');
+      });
+    });
+
+    // Refuerza el título público cuando el módulo termina de cargar.
+    document.querySelector('#panel h1').textContent = t("🌀 Nudo Borromeo 2.6","🌀 Borromean Knot 2.6");
+    document.title = t("Nudo Borromeo Interactivo 2.6 - NeuroPsicoLocos","Borromean Knot Interactive 2.6 - NeuroPsicoLocos");
+
+    console.log('🌀 NeuroPsicoLocos · Nudo Borromeo Interactivo 2.6 cargado');
+  </script>
+</body>
+</html>

@@ -99,7 +99,7 @@ El corte es un esquema de un segmento medular torácico alto (T3), estudiado por
 
 ### Topological Lab
 
-El nudo borromeo permanece como proyecto asociado durante esta primera integración. Se enlaza desde el portal y se migrará cuando su contenido, licencia y navegación estén estabilizados.
+Beta docente de Pensamiento, subjetividad y clínica: Nudo Borromeo v2.6 (NL-005, fuente histórica preservada) y Vygotsky × Lacan, junto con Mundo interno (NL-011) y Foucault. Consultar los README de las aplicaciones. Foucault permanece disponible únicamente en español. Publicación docente autorizada por Héctor Romo-Parra el 1 de enero de 2027. Pruebas WebGL y de dispositivos físicos pendientes; no implica validación topológica o clínica. Los materiales históricos recuperados conservan su autoría y régimen de derechos original; la licencia MIT general del repositorio no concede una licencia nueva sobre esos materiales. Consultar los README individuales.
 
 ## Ejecución local
 
