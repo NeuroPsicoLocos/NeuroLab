@@ -20,7 +20,7 @@
       }
     });
   }
-  document.getElementById("backCatalog").href = "../../?lang=" + i18n.language;
+  document.getElementById("backCatalog").href = "../../?lang=" + i18n.language + "&v=20261231-klein";
   i18n.apply();
   i18n.bindLanguageControls();
   window.addEventListener("simulab:languagechange", () => location.reload());
