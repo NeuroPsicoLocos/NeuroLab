@@ -48,7 +48,7 @@ function renderQuiz(){
 }
 c.concepts.forEach((v,i)=>{let a=node('article',undefined,'concept');a.append(node('div','0'+(i+1),'num'),node('h3',tr(v.term)),node('p',tr(v.def)));$('concepts').append(a);});
 c.sources.forEach(([label,link])=>{let li=node('li'),a=node('a',label);a.href=link;a.rel='noopener noreferrer';a.target='_blank';li.append(a);$('sourceList').append(li);});
-const colors=key==='bion'?['#f5b880','#76c6ca','#81e3d7','#d8a1bb','#edb58c']:['#82c9dd','#c5b2f0','#f4ca95','#ead8b4','#9ed7ce'];
+const colors=key==='bion'?['#eeb47e','#76c6ca','#66cdbf','#eeb47e','#d9a1ae']:['#82c9dd','#c5b2f0','#f4ca95','#ead8b4','#9ed7ce'];
 c.labels.forEach((l,i)=>{const s=node('span'),iEl=node('i');iEl.style.background=colors[i];s.append(iEl,document.createTextNode(tr(l)));$('legend').append(s);});
 const NS='http://www.w3.org/2000/svg';
 const svg=(tag,attrs={})=>{const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));return el;};
