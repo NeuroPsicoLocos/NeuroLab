@@ -101,6 +101,10 @@ El corte es un esquema de un segmento medular torácico alto (T3), estudiado por
 
 Beta docente de Pensamiento, subjetividad y clínica: Nudo Borromeo v2.6 (NL-005, fuente histórica preservada) y Vygotsky × Lacan, junto con Mundo interno (NL-011) y Foucault. Consultar los README de las aplicaciones. Foucault permanece disponible únicamente en español. Publicación docente autorizada por Héctor Romo-Parra el 1 de enero de 2027. Pruebas WebGL y de dispositivos físicos pendientes; no implica validación topológica o clínica. Los materiales históricos recuperados conservan su autoría y régimen de derechos original; la licencia MIT general del repositorio no concede una licencia nueva sobre esos materiales. Consultar los README individuales.
 
+### Bion y Winnicott / Bion and Winnicott
+
+Dos betas docentes originales y bilingües en `apps/bion/` y `apps/winnicott/`, con simulaciones conceptuales SVG, viñetas ficticias, navegación cruzada y un motor de visualización compartido. Sin WebGL, registro clínico, escala psicométrica, inferencias diagnósticas ni relación neurobiológica demostrada. Las reglas gráficas son construcciones docentes, no ecuaciones de los autores. Consulte los README de ambos módulos para fuentes, supuestos y validación.
+
 ## Ejecución local
 
 Desde la raíz del repositorio:
