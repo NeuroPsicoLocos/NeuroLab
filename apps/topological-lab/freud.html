@@ -10,14 +10,16 @@
 <header class="mast"><div class="wrap nav"><a id="home" href="../../#thought-title" class="brand"><span class="mark">◈</span><span>NeuroLab<small>NEUROPSICOLOCOS · SIMU-LAB</small></span></a><a id="borromeo" href="./" class="navlink">← Nudo Borromeo</a><div class="lang" role="group" id="langgroup"><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></div></div></header>
 <main class="wrap">
 <section class="hero"><div><p class="kicker" id="kicker"></p><h1 id="title"></h1><p id="lead"></p></div><div class="notice"><strong id="warningTitle"></strong><p id="warning"></p></div></section>
-<nav class="tabs" role="tablist" aria-label="Freud" id="tabs"><button type="button" id="tab-first" data-tab="first" role="tab" aria-controls="first"></button><button type="button" id="tab-second" data-tab="second" role="tab" aria-controls="second"></button><button type="button" id="tab-compare" data-tab="compare" role="tab" aria-controls="compare"></button></nav>
+<nav class="tabs" role="tablist" aria-label="Freud" id="tabs"><button type="button" id="tab-first" data-tab="first" role="tab" aria-controls="first"></button><button type="button" id="tab-second" data-tab="second" role="tab" aria-controls="second"></button><button type="button" id="tab-compare" data-tab="compare" role="tab" aria-controls="compare"></button><button type="button" id="tab-iceberg" data-tab="iceberg" role="tab" aria-controls="iceberg"></button></nav>
 <section class="view" id="first" role="tabpanel" aria-labelledby="tab-first"><div id="firstContent"></div></section>
 <section class="view" id="second" role="tabpanel" aria-labelledby="tab-second" hidden><div id="secondContent"></div></section>
 <section class="view" id="compare" role="tabpanel" aria-labelledby="tab-compare" hidden><div id="compareContent"></div></section>
+<section class="view" id="iceberg" role="tabpanel" aria-labelledby="tab-iceberg" hidden><div id="icebergContent"></div></section>
 <section class="card bibliography" id="bibliography"></section>
 <footer><p id="foot"></p></footer>
 </main>
 <script src="../../shared/i18n.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/build/three.module.js"}}</script>
 <script type="module" src="freud-topoi.mjs"></script>
 </body>
 </html>
